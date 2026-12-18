@@ -144,6 +144,11 @@ img.thumb{height:auto}
 }
 .prog{font-size:22px;margin:22px 0 4px;border-bottom:3px solid var(--edge);padding-bottom:2px}
 .prog small{font-size:15px;color:var(--muted);margin-left:8px}
+.prog{scroll-margin-top:8px}
+.prognav button{font-size:14px;padding:5px 10px}
+.wkind{display:inline-block;font-size:13px;font-weight:800;border-radius:8px;padding:1px 9px;border:2px solid var(--edge)}
+.wkind.n{background:#FFE3E0}
+.wkind.e{background:#DCEBFF}
 .lrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #D5DEE8}
 .lrow:last-child{border-bottom:0}
 .rail{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;align-items:center;background:var(--pale);border:2px dashed var(--muted);border-radius:12px;padding:8px;margin:8px 0}
@@ -296,6 +301,260 @@ img.thumb{height:auto}
 /* ================= データ(本文JUMPと同じ文) ================= */
 const T=(sp,en,ja)=>({sp,en,ja});
 const PROGRAMS=[
+{id:1,title:"入学式の日・新しいクラスメート",parts:[
+ {id:"1-0",name:"Scenes",pages:"p.22-23",items:[
+  T("Felipe","Hi, Mao. I'm Felipe.","やあ、真央。ぼくはフェリペです。"),
+  T("女の子","Sorry, I'm not Mao.","ごめんなさい、私は真央ではありません。"),
+  T("Mao","I am Mao.","私が真央です。"),
+  T("Felipe","Oh, you are Mao.","ああ、きみが真央なんだね。"),
+  T("Mao","Are you from Australia?","あなたはオーストラリアの出身ですか。"),
+  T("Felipe","No, I'm not.","いいえ、ちがいます。"),
+  T("Mao","Where are you from?","あなたはどこの出身ですか。"),
+  T("Felipe","I'm from Brazil.","ぼくはブラジルの出身です。"),
+  T("A","Oh, you are Emi. Goodbye.","ああ、あなたが絵美ですね。さようなら。"),
+  T("B","Hi, I'm Thomas Edison. Are you from Japan?","やあ、私はトーマス・エジソンです。あなたは日本の出身ですか。"),
+  T("A","Yes, I am.","はい、そうです。"),
+  T("B","I'm from the U.S.","私はアメリカの出身です。")]},
+ {id:"1-1",name:"Part 1",pages:"p.24",items:[
+  T("Mao","Hi, I'm Mao.","こんにちは、私は真央です。"),
+  T("Daniel","Nice to meet you. I'm Daniel.","はじめまして。ぼくはダニエルです。"),
+  T("Mao","Nice to meet you too. I'm in 1-B.","こちらこそ、はじめまして。私は1年B組です。"),
+  T("Daniel","Me too. I'm from New York.","ぼくもです。ぼくはニューヨークの出身です。"),
+  T("Mao","I'm from Saitama City.","私はさいたま市の出身です。"),
+  T("Daniel","Oh, you're not from this city.","ああ、きみはこの市の出身ではないんだね。"),
+  T("Daniel","You're just like me.","きみはちょうどぼくと同じだね。")]},
+ {id:"1-2",name:"Part 2",pages:"p.25",items:[
+  T("Ken","Are you a new student?","きみは新入生ですか。"),
+  T("Emily","Yes, I am. I'm Emily.","はい、そうです。私はエミリーです。"),
+  T("Emily","I'm in 1-B.","私は1年B組です。"),
+  T("Ken","I'm Ken. You are in my class!","ぼくは健。きみはぼくのクラスだよ!"),
+  T("Emily","Oh, really? Great.","あら、本当? よかった。"),
+  T("Emily","I want to go to the gym.","私は体育館に行きたいの。"),
+  T("Ken","I see. Let's go together.","なるほど。いっしょに行こう。"),
+  T("Emily","Thanks.","ありがとう。"),
+  T("Ken","No problem. Where are you from?","どういたしまして。きみはどこの出身なの?"),
+  T("Emily","I'm from Australia.","私はオーストラリアの出身です。")]},
+ {id:"1-3",name:"Action",pages:"p.26",items:[
+  T("自己紹介","I'm from the U.S.","私はアメリカの出身です。"),
+  T("自己紹介","I'm active.","私は活発です。"),
+  T("自己紹介","I'm good at P.E.","私は体育が得意です。"),
+  T("自己紹介","I'm a fan of baseball.","私は野球のファンです。"),
+  T("A","Are you Sawawa?","あなたはサワワですか。"),
+  T("B","Yes. I'm Sawawa.","はい。私はサワワです。"),
+  T("B","No. I'm not Sawawa.","いいえ。私はサワワではありません。")]}
+]},
+{id:2,title:"真央はアーティスト?・アーニャはスポーツ好き",parts:[
+ {id:"2-0",name:"Scenes",pages:"p.30-31",items:[
+  T("男の子","I have a dog at home.","ぼくは家で犬を飼っています。"),
+  T("女の子","Oh, nice!","わあ、いいね!"),
+  T("女の子","I have five frogs.","私はカエルを5ひき飼っています。"),
+  T("男の子","I don't like frogs.","ぼくはカエルが好きではありません。"),
+  T("女の子","Do you walk your dog every day?","あなたは毎日犬を散歩させますか。"),
+  T("男の子","No, I don't.","いいえ、しません。"),
+  T("女の子","When do you walk your dog?","あなたはいつ犬を散歩させますか。"),
+  T("男の子","On weekends.","週末にです。"),
+  T("A","I like sports. I play tennis every day.","私はスポーツが好きです。毎日テニスをします。"),
+  T("B","I like music. I sometimes play the piano.","私は音楽が好きです。ときどきピアノをひきます。"),
+  T("A","When do you play baseball?","あなたはいつ野球をしますか。"),
+  T("B","I play baseball after school.","私は放課後に野球をします。")]},
+ {id:"2-1",name:"Part 1",pages:"p.32",items:[
+  T("Mao","I draw pictures every day.","私は毎日絵をかきます。"),
+  T("Daniel","Every day! I don't draw pictures.","毎日! ぼくは絵をかきません。"),
+  T("Mao","Really? Look at my notebooks!","本当? 私のノートを見て!"),
+  T("Daniel","Wow, flip books!","わあ、パラパラまんがだ!"),
+  T("Daniel","You're a great artist.","きみはすばらしい芸術家だね。"),
+  T("Mao","Oh, thank you.","まあ、ありがとう。"),
+  T("Daniel","I like your flip books.","ぼくはきみのパラパラまんがが好きだよ。")]},
+ {id:"2-2",name:"Part 2",pages:"p.33",items:[
+  T("Daniel","Anya, I have a question for you.","アーニャ、きみに質問があるんだ。"),
+  T("Anya","Sure.","いいよ。"),
+  T("Daniel","Do you like baseball?","きみは野球が好きですか。"),
+  T("Anya","Yes, I do. I like badminton too.","うん、好きだよ。バドミントンも好きなの。"),
+  T("Daniel","When do you play badminton?","きみはいつバドミントンをするの?"),
+  T("Anya","During lunch break.","昼休みの間にだよ。"),
+  T("Daniel","Let's play together tomorrow.","明日いっしょにやろうよ。"),
+  T("Anya","Yes, let's.","うん、そうしよう。")]},
+ {id:"2-3",name:"Action",pages:"p.34-36",items:[
+  T("Ken","Do you see any pencils in this picture?","この絵の中にえんぴつが見えますか。"),
+  T("Emily","Yes, I do.","はい、見えます。"),
+  T("Ken","How many pencils do you see?","えんぴつは何本見えますか。"),
+  T("Emily","I see two pencils.","えんぴつが2本見えます。"),
+  T("先生","Play baseball.","野球をしなさい。"),
+  T("先生","Don't play baseball.","野球をしてはいけません。"),
+  T("先生","Close your book.","本を閉じなさい。"),
+  T("先生","Drink some tea.","お茶を飲みなさい。"),
+  T("先生","Sing a song.","歌を歌いなさい。"),
+  T("先生","Take a bath.","おふろに入りなさい。"),
+  T("先生","Wash your face.","顔を洗いなさい。"),
+  T("先生","Write your name.","名前を書きなさい。")]}
+]},
+{id:3,title:"タレントショーを開催しよう・エビケンを知ってる?",parts:[
+ {id:"3-0",name:"Scenes",pages:"p.38-39",items:[
+  T("Ken","I can make sushi.","ぼくはすしを作ることができます。"),
+  T("Emily","That's great. But I can't eat fish.","それはすごいね。でも私は魚を食べられないの。"),
+  T("Ken","Then I can make natto rolls for you.","それなら、きみのために納豆巻きを作れるよ。"),
+  T("Emily","Thanks.","ありがとう。"),
+  T("Ken","Can you cook Japanese food?","きみは日本の料理を作れますか。"),
+  T("Emily","Yes, I can.","はい、作れます。"),
+  T("Ken","What can you make?","何を作れますか。"),
+  T("Emily","I can make ramen.","私はラーメンを作れます。"),
+  T("A","My brother can make a delicious omelet.","私の兄[弟]はとてもおいしいオムレツを作れます。"),
+  T("A","My grandmother can sing well.","私の祖母はじょうずに歌えます。"),
+  T("A","Can you swim?","あなたは泳げますか。"),
+  T("B","No, I can't.","いいえ、泳げません。")]},
+ {id:"3-1",name:"Part 1",pages:"p.40",items:[
+  T("Ms. Miller","Let's have a talent show.","タレントショーをしましょう。"),
+  T("Emily","Great! I can play the guitar.","いいですね! 私はギターをひけます。"),
+  T("Ken","I can't play the guitar.","ぼくはギターをひけません。"),
+  T("Emily","But you can sing well.","でも、あなたはじょうずに歌えるよ。"),
+  T("Ms. Miller","Wonderful. You can perform together.","すばらしい。いっしょに演じることができますね。"),
+  T("Ken","Emily, let's choose a song.","エミリー、歌をえらぼう。"),
+  T("Emily","OK. I'm so excited!","いいよ。とてもわくわくする!"),
+  T("Ms. Miller","Good luck!","がんばって!")]},
+ {id:"3-2",name:"Part 2",pages:"p.41",items:[
+  T("Daniel","I often watch talent shows on the internet.","ぼくはよくインターネットでタレントショーを見るんだ。"),
+  T("Mao","Me too.","私も。"),
+  T("Daniel","Do you know the Japanese dancer, EBIKEN?","日本人ダンサーのエビケンを知ってる?"),
+  T("Mao","Yes, I do. I want to dance like EBIKEN.","うん、知ってる。エビケンのようにおどりたいな。"),
+  T("Daniel","Can you dance?","きみはおどれるの?"),
+  T("Mao","Yes, I can.","うん、おどれるよ。"),
+  T("Daniel","Let's dance at our talent show.","ぼくたちのタレントショーでおどろうよ。"),
+  T("Daniel","What can you do?","きみは何ができるの?"),
+  T("Mao","I can do the bon dance.","盆おどりができるよ。")]},
+ {id:"3-3",name:"Action",pages:"p.42-44",items:[
+  T("Daniel","Look at my robot Saizo.","ぼくのロボット、サイゾウを見て。"),
+  T("Daniel","Saizo is a rescue robot.","サイゾウは救助ロボットです。"),
+  T("Daniel","Saizo can walk on water.","サイゾウは水の上を歩くことができます。"),
+  T("Daniel","Saizo can climb trees.","サイゾウは木にのぼることができます。"),
+  T("Daniel","So Saizo can help people.","だからサイゾウは人々を助けることができます。"),
+  T("スピーチ","Hello, everyone. Do you like sports?","こんにちは、みなさん。スポーツは好きですか。"),
+  T("スピーチ","I love soccer.","ぼくはサッカーが大好きです。"),
+  T("スピーチ","I can dribble the ball well.","ぼくはじょうずにボールをドリブルできます。"),
+  T("スピーチ","I'm a midfielder.","ぼくはミッドフィルダーです。"),
+  T("スピーチ","I'm a fan of Nadeshiko Japan.","ぼくはなでしこジャパンのファンです。"),
+  T("スピーチ","I watch their games on TV.","ぼくはテレビで彼女たちの試合を見ます。")]}
+]},
+{id:"PU1",label:"Power-Up 1",title:"ハンバーガーショップへ行こう",parts:[
+ {id:"PU1-1",name:"対話",pages:"p.50",items:[
+  T("Staff member","Hi, what can I get for you?","いらっしゃいませ、何になさいますか。"),
+  T("Daniel","Can I have a hamburger, an apple pie, and a cola, please?","ハンバーガー1つ、アップルパイ1つ、コーラ1つをください。"),
+  T("Staff member","We have three sizes for cola: small, medium, and large.","コーラには S、M、L の3つのサイズがあります。"),
+  T("Daniel","The large one, please.","L サイズのをください。"),
+  T("Staff member","For here or to go?","店内でめしあがりますか、お持ち帰りですか。"),
+  T("Daniel","For here, please. How much is it?","店内でお願いします。いくらですか。"),
+  T("Staff member","Six dollars and twenty cents in total, please.","合計で6ドル20セントになります。"),
+  T("Daniel","Here you are.","はい、どうぞ。"),
+  T("Staff member","Enjoy your meal.","お食事をお楽しみください。")]}
+]},
+{id:4,title:"Let's Enjoy Japanese Food",parts:[
+ {id:"4-S",name:"Scenes",pages:"p.52-53",items:[
+  T("Mao","This is yokan.","これはようかんです。"),
+  T("Daniel","Oh, I like yokan.","わあ、ぼくはようかんが好きです。"),
+  T("Daniel","Is that yokan too?","あれもようかんですか。"),
+  T("Mao","No, it isn't. It's coffee jelly.","いいえ、ちがいます。それはコーヒーゼリーです。"),
+  T("Mao","Let's buy some cookies.","クッキーを買いましょう。"),
+  T("Daniel","I like this brand.","ぼくはこのブランドが好きです。"),
+  T("Daniel","Who is this woman?","この女性はだれですか。"),
+  T("Mao","She is Rami, a famous cook.","彼女はラミ、有名な料理人です。"),
+  T("A","Is this a dog?","これは犬ですか。"),
+  T("B","No, it isn't.","いいえ、ちがいます。"),
+  T("A","Then is it a horse?","それなら、それはウマですか。"),
+  T("B","Yes, it is.","はい、そうです。"),
+  T("A","She is 12 years old. She is on the tennis team.","彼女は12歳です。彼女はテニス部に入っています。"),
+  T("A","She can run fast. Who is she?","彼女は速く走れます。彼女はだれでしょう。")]},
+ {id:"4-1",name:"Part 1",pages:"p.55",items:[
+   T("Mao","Lunch is ready.","昼ごはんの用意ができたよ。"),
+   T("Daniel","Thank you. Is this udon?","ありがとう。これはうどん?"),
+   T("Mao","Yes, it's kitsune udon.","うん、きつねうどんだよ。"),
+   T("Daniel","Kitsune? I don't eat fox meat.","キツネ? ぼくはキツネの肉は食べないよ。"),
+   T("Mao","Ha-ha. Don't worry.","ハハハ。心配しないで。"),
+   T("Mao","This is deep-fried tofu.","これは油揚げだよ。"),
+   T("Mao","In Japanese legend, it's the favorite food of foxes.","日本の伝説では、それはキツネの大好物なんだ。"),
+   T("Daniel","Oh, I see. So this is kitsune udon.","ああ、なるほど。だからこれはきつねうどんなんだね。"),
+   T("Mao","Yes. Let's eat.","うん。食べよう。")]},
+  {id:"4-2",name:"Part 2",pages:"p.56",items:[
+   T("Ms. Furuse","Would you like some tea?","お茶はいかが?"),
+   T("Daniel","Thank you. Who's this lady?","ありがとうございます。この女の人はだれですか。"),
+   T("Ms. Furuse","She's my sister Aki.","彼女は私の姉[妹]のアキよ。"),
+   T("Ms. Furuse","She's a chef in Texas.","彼女はテキサスでシェフをしているの。"),
+   T("Daniel","Wow, cool!","わあ、かっこいい!"),
+   T("Ms. Furuse","She's good at cooking Japanese dishes.","彼女は日本料理を作るのが得意なの。"),
+   T("Ms. Furuse","Her chawan-mushi is excellent.","彼女の茶わんむしはすばらしいのよ。"),
+   T("Daniel","Chawan-mushi? What is it?","茶わんむし? それは何ですか。"),
+   T("Ms. Furuse","It's a Japanese traditional dish.","日本の伝統的な料理よ。"),
+   T("Ms. Furuse","You make it just like custard pudding.","カスタードプリンとちょうど同じように作るの。"),
+   T("Daniel","Is chawan-mushi sweet?","茶わんむしは甘いですか。"),
+   T("Ms. Furuse","No, but it's delicious.","いいえ、でもとてもおいしいわよ。")]},
+ {id:"4-A",name:"Action",pages:"p.58-59",items:[
+  T("Mao","This is a fruit. It's yellow.","これは果物です。黄色いです。"),
+  T("Mao","It's sweet. What is it?","甘いです。これは何でしょう。"),
+  T("Daniel","Is it long?","それは長いですか。"),
+  T("Mao","Yes, it is.","はい、そうです。"),
+  T("Daniel","I got it! It's a banana.","わかった! バナナだ。"),
+  T("Mao","That's right.","その通りです。"),
+  T("英語早わかり","This is my uncle. He is a programmer.","こちらは私のおじです。彼はプログラマーです。"),
+  T("英語早わかり","This is my sister. She is a high school student.","こちらは私の姉です。彼女は高校生です。")]}
+]},
+{id:5,title:"Pajama Day",parts:[
+ {id:"5-S",name:"Scenes",pages:"p.62-63",items:[
+  T("Daniel","Is this your brother's design?","これはきみのお兄さんのデザインですか。"),
+  T("Miki","Yes. My brother likes home economics.","はい。兄は家庭科が好きです。"),
+  T("Daniel","He sews very well.","彼はとてもじょうずにぬいますね。"),
+  T("Miki","Thanks. But he doesn't cook.","ありがとう。でも彼は料理をしません。"),
+  T("Daniel","Does your brother make clothes?","きみのお兄さんは服を作りますか。"),
+  T("Miki","Yes, he does.","はい、作ります。"),
+  T("Daniel","What does he make?","彼は何を作りますか。"),
+  T("Miki","He makes pajamas.","彼はパジャマを作ります。"),
+  T("A","Meg likes music.","メグは音楽が好きです。"),
+  T("A","She doesn't like science.","彼女は理科が好きではありません。"),
+  T("A","Does Nobita have any sisters?","のび太には姉妹がいますか。"),
+  T("B","No, he doesn't. He doesn't have any sisters.","いいえ、いません。彼には姉妹がいません。")]},
+ {id:"5-1",name:"Part 1",pages:"p.65",items:[
+   T("Daniel","This is my cousin Jenny.","これはぼくのいとこのジェニーだよ。"),
+   T("Daniel","She lives in New York.","彼女はニューヨークに住んでいるんだ。"),
+   T("Miki","Oh! She's in pajamas at school, right?","あら! 彼女、学校でパジャマを着ているよね?"),
+   T("Daniel","Yes. She doesn't like her school uniform.","うん。彼女は制服が好きじゃないんだ。"),
+   T("Miki","Really?","本当?"),
+   T("Daniel","Ha-ha. Just kidding.","ハハハ。冗談だよ。"),
+   T("Daniel","This is a photo of Pajama Day.","これはパジャマデーの写真だよ。"),
+   T("Miki","Pajama Day? Is that common in the U.S.?","パジャマデー? それはアメリカではふつうなの?"),
+   T("Daniel","Yes. Students and teachers spend the day in pajamas.","うん。生徒と先生がその日をパジャマで過ごすんだ。"),
+   T("Miki","That's funny!","おもしろいね!")]},
+  {id:"5-2",name:"Part 2",pages:"p.66",items:[
+   T("Miki","Is Pajama Day only for schools?","パジャマデーは学校だけのものなの?"),
+   T("Daniel","No. Some companies have Pajama Day too.","ううん。パジャマデーがある会社もあるよ。"),
+   T("Daniel","My uncle often talks about it.","ぼくのおじさんがよくその話をするんだ。"),
+   T("Miki","Does he work in pajamas all day?","おじさんは一日中パジャマで働くの?"),
+   T("Daniel","Yes, he does. He's proud of that.","うん、そうだよ。おじさんはそれを誇りに思っているんだ。"),
+   T("Miki","What do you mean?","どういう意味?"),
+   T("Daniel","Some people join Pajama Day for charity.","チャリティーのためにパジャマデーに参加する人もいるんだ。"),
+   T("Daniel","They support sick children in hospitals.","入院している病気の子どもたちを支援しているんだよ。"),
+   T("Miki","That's wonderful!","すばらしいね!")]},
+ {id:"5-A",name:"Action",pages:"p.68-70",items:[
+  T("Daniel","I'd like to talk about my cousin Jenny.","いとこのジェニーについて話したいと思います。"),
+  T("Daniel","She lives in New York.","彼女はニューヨークに住んでいます。"),
+  T("Daniel","She is an elementary school student.","彼女は小学生です。"),
+  T("Daniel","Her favorite school event is Pajama Day.","彼女のいちばん好きな学校行事はパジャマデーです。"),
+  T("Daniel","She likes anime very much.","彼女はアニメがとても好きです。"),
+  T("英語早わかり","Eri plays tennis.","絵里はテニスをします。"),
+  T("英語早わかり","Eri doesn't play tennis.","絵里はテニスをしません。"),
+  T("英語早わかり","Does Eri play tennis?","絵里はテニスをしますか。")]}
+]},
+{id:"PU2",label:"Power-Up 2",title:"持ち主をたずねよう",parts:[
+ {id:"PU2-1",name:"対話",pages:"p.70",items:[
+  T("Ken","Which umbrella is yours, the blue one or the yellow one?","どちらのかさがきみのものですか、青いのですか、黄色いのですか。"),
+  T("Emily","The yellow one is mine.","黄色いのが私のものです。"),
+  T("Ken","Here you are.","はい、どうぞ。"),
+  T("Emily","Thank you.","ありがとう。"),
+  T("Ken","Whose umbrella is the blue one?","青いのはだれのかさですか。"),
+  T("Emily","It's Mao's.","真央のものです。"),
+  T("Daniel","Whose pen is this?","これはだれのペンですか。"),
+  T("Mao","It's mine.","私のものです。"),
+  T("Daniel","Which pen case is yours, Mao?","どちらの筆箱がきみのものですか、真央。"),
+  T("Mao","The big one is.","大きいのがそうです。"),
+  T("例","This bike is hers.","この自転車は彼女のものです。"),
+  T("例","This bike is ours.","この自転車は私たちのものです。")]}
+]},
 {id:6,title:"The Way to School",parts:[
  {id:"6-1",name:"Part 1",pages:"p.75",items:[
   T("Anya","Look at this boy.","この男の子を見て。"),
@@ -349,8 +608,141 @@ const PROGRAMS=[
 ]}
 ];
 /* 単語  V(英語, 日本語, 音のかたまり, 絵文字, 補充プリントで[ ]を空らんにする形) */
-const V=(en,ja,ch,em,mask)=>({en,ja,ch,em,mask});
+/* k: "n" = New Words, "e" = 小学校で学んだ単語。ex: 本文にない単語の例文 [英語, 日本語] */
+const V=(en,ja,ch,em,mask,k,ex)=>({en,ja,ch:ch||en,em,mask,k,ex});
+const N=(en,ja,ch,em,mask,ex)=>V(en,ja,ch,em,mask,"n",ex),E=(en,ja,ch,em,mask,ex)=>V(en,ja,ch,em,mask,"e",ex);
 const WORDS={
+ "1-0":[N("I'm","I am の短縮形(私は〜です)","","","I[']m"),N("shy","はずかしがりの","","😳","s[hy]",["I'm shy.","私ははずかしがりです。"]),
+  N("aren't","are not の短縮形","","","ar[e]n[']t",["You aren't from this city.","あなたはこの市の出身ではありません。"]),
+  N("pardon","(Pardon me? で)もう一度言ってください","par·don","","p[ar]d[o]n",["Pardon me?","もう一度言ってください。"]),
+  N("the U.S.","アメリカ合衆国","","🇺🇸","th[e] U.[S]."),N("be from","～の出身である","","","be fr[o]m",["I'm from Brazil.","私はブラジルの出身です。"]),
+  N("I'm sorry.","ごめんなさい。","I'm sor·ry.","🙇","I'm so[rr]y.",["I'm sorry. I'm not Mao.","ごめんなさい。私は真央ではありません。"]),
+  N("Pardon me?","もう一度言ってください。","Par·don me?","👂","P[ar]don m[e]?",["Pardon me?","もう一度言ってください。"]),
+  E("hi","やあ・こんにちは","","👋","h[i]"),E("am","(主語が I のとき)〜です","","","a[m]"),E("sorry","ごめんなさい","sor·ry","","so[rr]y"),
+  E("not","〜ではない","","","n[o]t"),E("oh","ああ・おお","","","o[h]"),E("thirty","30","thir·ty","","th[ir]t[y]",["I'm thirty.","私は30歳です。"]),
+  E("teacher","先生","teach·er","🧑‍🏫","t[ea]ch[er]",["I'm a teacher.","私は先生です。"]),E("kind","親切な・優しい","","","k[i]nd",["I'm kind.","私は親切です。"]),
+  E("student","生徒・学生","stu·dent","","st[u]d[e]nt",["I'm a junior high school student.","私は中学生です。"]),E("fifteen","15","fif·teen","","fift[ee]n",["I'm fifteen.","私は15歳です。"]),
+  E("junior","年下の(junior high school で中学校)","jun·ior","","j[u]n[io]r",["I'm a junior high school student.","私は中学生です。"]),
+  E("at","〜で・〜に","","","a[t]",["I'm a teacher at this school.","私はこの学校の先生です。"]),E("forty","40","for·ty","","f[or]t[y]",["I'm forty.","私は40歳です。"]),
+  E("firefighter","消防士","fire·fight·er","🚒","f[i]ref[igh]ter",["I'm a firefighter.","私は消防士です。"]),E("friendly","親しみやすい","friend·ly","","fr[ie]ndl[y]",["I'm friendly.","私は親しみやすいです。"]),
+  E("goodbye","さようなら","good·bye","","g[oo]db[ye]"),E("Australia","オーストラリア","Aus·tral·ia","🇦🇺","[Au]stral[ia]"),E("no","いいえ","","","n[o]"),
+  E("Brazil","ブラジル","Bra·zil","🇧🇷","Bra[z]i[l]"),E("hello","こんにちは","hel·lo","","he[ll]o",["Hello, I'm Mao.","こんにちは、私は真央です。"]),E("yes","はい","","","y[e]s"),E("Japan","日本","Ja·pan","🇯🇵","Jap[a]n")],
+ "1-1":[N("New York","ニューヨーク","","🗽","N[ew] Y[or]k"),N("you're","you are の短縮形(あなたは〜です)","","","you[']r[e]"),N("city","市・都市","cit·y","🏙️","c[i]t[y]"),
+  N("just","ちょうど・まさに","","","j[u]st"),N("Nice to meet you.","はじめまして。","","🤝","N[i]ce to m[ee]t you."),
+  E("nice","すてきな・よい","","","n[i]c[e]"),E("this","この・これ","","","[th]is")],
+ "1-2":[N("problem","問題","prob·lem","","pr[o]bl[e]m"),N("want to","～したい","","","w[a]nt t[o]"),N("No problem.","どういたしまして。・問題ないよ。","No prob·lem.","👌","No pr[o]bl[e]m."),
+  E("new","新しい","","✨","n[ew]"),E("class","クラス・授業","","","cla[ss]"),E("go","行く","","","g[o]"),E("thanks","ありがとう","","","[th]an[k]s")],
+ "1-3":[N("quiet","静かな","qui·et","🤫","qu[ie]t",["I'm quiet.","私は静かです。"]),N("of","～の","","","[o]f"),N("polite","礼儀正しい","po·lite","","pol[i]t[e]",["I'm polite.","私は礼儀正しいです。"]),
+  N("cheerful","元気な・明るい","cheer·ful","😄","ch[ee]rf[u]l",["I'm cheerful.","私は明るいです。"]),N("honest","正直な","hon·est","","[ho]nest",["I'm honest.","私は正直です。"]),
+  N("careful","注意深い","care·ful","","car[e]f[u]l",["I'm careful.","私は注意深いです。"]),N("social studies","社会科","so·cial stud·ies","🌏","so[ci]al stud[ie]s",["I'm good at social studies.","私は社会科が得意です。"]),
+  N("J-pop","Jポップ(日本のポピュラー音楽)","","🎤","J-p[o]p",["I'm a fan of J-pop music.","私はJポップのファンです。"]),N("be good at","～が得意である","","","be g[oo]d [a]t",["I'm good at P.E.","私は体育が得意です。"]),
+  E("the U.K.","イギリス","","🇬🇧","th[e] U.[K].",["I'm from the U.K.","私はイギリスの出身です。"]),E("Canada","カナダ","Can·a·da","🇨🇦","Can[a]d[a]",["I'm from Canada.","私はカナダの出身です。"]),
+  E("active","活発な","ac·tive","","a[c]tiv[e]"),E("Japanese","国語・日本語","Jap·a·nese","","Japan[e]s[e]",["I'm good at Japanese.","私は国語が得意です。"]),E("science","理科","sci·ence","🔬","s[c]i[e]nce",["I'm good at science.","私は理科が得意です。"])],
+ "2-0":[N("don't","do not の短縮形(〜しない)","","","d[o]n[']t"),N("after","～のあとに","af·ter","","aft[er]"),N("grow","育てる","","🌱","gr[ow]",["I grow flowers.","私は花を育てます。"]),
+  N("use","使う","","","u[se]",["I use a bicycle.","私は自転車を使います。"]),N("at home","家で","","🏠","at h[o]m[e]"),N("very much","とても","ver·y much","","v[e]ry m[u]ch",["I like soccer very much.","私はサッカーがとても好きです。"]),
+  N("after school","放課後","af·ter school","","aft[er] s[ch]ool"),N("weekend","週末","week·end","","w[ee]k[e]nd"),N("but","しかし・でも","","","b[u]t",["I like dogs, but I don't like frogs.","私は犬が好きですが、カエルは好きではありません。"]),
+  N("before","～の前に","be·fore","","bef[or]e",["I study before dinner.","私は夕食の前に勉強します。"]),
+  E("home","家","","🏠","h[o]m[e]"),E("five","5","","","f[i]v[e]"),E("frog","カエル","","🐸","fr[o]g"),E("town","町","","","t[ow]n",["I like my town.","私は自分の町が好きです。"]),
+  E("much","たくさん・とても","","","m[u]ch",["I like soccer very much.","私はサッカーがとても好きです。"]),E("walk","歩く・(犬を)散歩させる","","🚶","w[al]k"),E("ride","乗る","","","r[i]d[e]",["I ride a bicycle.","私は自転車に乗ります。"]),
+  E("bicycle","自転車","bi·cy·cle","🚲","b[i]c[y]cle",["I ride a bicycle.","私は自転車に乗ります。"]),E("beautiful","美しい","beau·ti·ful","","b[eau]tiful",["I grow beautiful flowers.","私は美しい花を育てます。"]),
+  E("many","たくさんの","man·y","","m[a]n[y]",["I have many flowers.","私は花をたくさん持っています。"]),E("flower","花","flow·er","🌸","fl[ow]er",["I grow flowers.","私は花を育てます。"]),E("sometimes","ときどき","some·times","","som[e]tim[e]s"),
+  E("piano","ピアノ","pi·an·o","🎹","p[ia]no"),E("watch","(テレビや映画を)見る","","","w[a]t[ch]",["I watch movies.","私は映画を見ます。"]),E("read","読む","","📖","r[ea]d",["I read books.","私は本を読みます。"]),
+  E("book","本","","📚","b[oo]k",["I read books.","私は本を読みます。"]),E("clean","そうじする","","🧹","cl[ea]n",["I clean my room.","私は自分の部屋をそうじします。"]),E("on","(曜日や日)に","","","o[n]"),
+  E("study","勉強する","stud·y","","st[u]d[y]",["I study English before dinner.","私は夕食の前に英語を勉強します。"]),E("dinner","夕食","din·ner","🍽️","di[nn]er",["I study English before dinner.","私は夕食の前に英語を勉強します。"])],
+ "2-1":[N("wow","わあ","","","w[ow]"),N("flip","(flip book で)パラパラまんが","","","fl[i]p"),N("look at","～を見る","","👀","l[oo]k [a]t"),
+  E("draw","(絵を)かく","","🖍️","dr[aw]"),E("picture","絵・写真","pic·ture","🖼️","pic[tu]r[e]"),E("look","見る","","","l[oo]k"),E("notebook","ノート","note·book","📓","not[e]b[oo]k"),E("artist","芸術家","art·ist","🎨","[ar]tist")],
+ "2-2":[N("question","質問","ques·tion","❓","qu[e]s[ti]on"),N("sure","もちろん・いいよ","","","s[u]r[e]"),N("during","～の間に","dur·ing","","d[u]r[i]ng"),N("break","休けい","","","br[ea]k"),
+  N("tomorrow","明日","to·mor·row","","tomo[rr]ow"),E("for","～に・～のために","","","f[o]r")],
+ "2-3":[N("any","(疑問文で)いくつかの・何か","an·y","","[a]n[y]"),N("How many","いくつの(数をたずねる)","How man·y","🔢","H[ow] m[a]ny"),N("girl","女の子","","👧","g[ir]l",["I see two girls.","女の子が2人見えます。"]),
+  N("close","閉じる","","","cl[o]s[e]"),N("some","いくらかの","","","s[o]m[e]"),N("song","歌","","🎵","s[o]ng"),N("take a bath","ふろに入る","","🛁","t[a]ke a ba[th]"),
+  E("pencil","えんぴつ","pen·cil","✏️","pen[ci]l"),E("how","どのくらい・どう","","","h[ow]"),E("two","2","","","t[wo]"),E("cup","カップ","","☕","c[u]p",["I have two cups.","私はカップを2つ持っています。"]),
+  E("Sunday","日曜日","Sun·day","","S[u]nd[ay]",["I play soccer on Sundays.","私は日曜日にサッカーをします。"]),E("say","言う","","","s[ay]",["Say hello.","こんにちはと言いなさい。"]),E("drink","飲む","","🥤","dr[i]nk"),E("tea","お茶・紅茶","","🍵","t[ea]"),
+  E("eat","食べる","","🍴","[ea]t",["Eat breakfast.","朝食を食べなさい。"]),E("breakfast","朝食","break·fast","🍳","br[ea]kf[a]st",["Eat breakfast.","朝食を食べなさい。"]),E("open","開ける","o·pen","","[o]p[e]n",["Open your book.","本を開けなさい。"]),
+  E("sing","歌う","","🎤","s[i]ng"),E("speak","話す","","🗣️","sp[ea]k",["Speak English.","英語を話しなさい。"]),E("English","英語","Eng·lish","","[E]ngli[sh]",["Speak English.","英語を話しなさい。"]),
+  E("take","(ふろに)入る・取る","","","t[a]k[e]"),E("bath","ふろ","","","ba[th]"),E("touch","さわる","","","t[ou]ch",["Touch your desk.","机にさわりなさい。"]),E("desk","机","","","d[e]sk",["Touch your desk.","机にさわりなさい。"]),
+  E("wash","洗う","","","w[a]sh"),E("face","顔","","","fa[ce]"),E("write","書く","","✍️","[wr]it[e]"),E("TV","テレビ","","📺","T[V]",["Watch TV.","テレビを見なさい。"])],
+ "3-0":[N("that's","that is の短縮形(それは〜です)","","","that[']s"),N("can't","～できない(can の否定)","","","can[']t"),N("then","それなら・それでは","","","th[e]n"),N("roll","巻いたもの(natto roll で納豆巻き)","","","ro[ll]"),
+  N("kilometer","キロメートル","ki·lo·me·ter","📏","k[i]lom[e]t[e]r",["I can swim one kilometer.","私は1キロメートル泳げます。"]),N("know","知っている","","","[kn]ow",["I know your brother.","私はあなたのお兄さん[弟]を知っています。"]),
+  N("ski","スキーをする","","⛷️","s[k]i",["I can ski well.","私はじょうずにスキーができます。"]),N("uncle","おじ","un·cle","","[u]ncl[e]",["My uncle can ski well.","私のおじはじょうずにスキーができます。"]),
+  N("aunt","おば","","","[au]nt",["My aunt can speak Chinese.","私のおばは中国語を話せます。"]),N("cousin","いとこ","cous·in","","c[ou]s[i]n",["My cousin can dance well.","私のいとこはじょうずにおどれます。"]),
+  N("French","フランス語","","🇫🇷","Fr[e]n[ch]",["I can't speak French.","私はフランス語を話せません。"]),N("magic","手品・魔法","mag·ic","🪄","ma[g]i[c]",["I can do magic tricks.","私は手品ができます。"]),N("trick","(magic trick で)手品","","","tri[ck]",["I can do magic tricks.","私は手品ができます。"]),
+  E("that","それ・あれ","","","[th]at",["That is my brother.","あれは私の兄[弟]です。"]),E("swim","泳ぐ","","🏊","sw[i]m"),E("Chinese","中国語","Chi·nese","","Ch[i]n[e]se",["I can speak Chinese.","私は中国語を話せます。"]),E("summer","夏","sum·mer","☀️","su[mm]er",["I can swim in summer.","私は夏に泳げます。"]),
+  E("winter","冬","win·ter","⛄","w[i]nt[er]",["I can ski in winter.","私は冬にスキーができます。"]),E("well","じょうずに","","","we[ll]"),E("dance","おどる","","💃","dan[ce]",["I can dance well.","私はじょうずにおどれます。"]),E("brother","兄・弟","broth·er","","bro[th]er"),
+  E("delicious","とてもおいしい","de·li·cious","😋","deli[ci]ous"),E("omelet","オムレツ","om·e·let","","om[e]l[e]t"),E("grandmother","祖母","grand·moth·er","👵","grandm[o]th[er]"),
+  E("father","父","fa·ther","","f[a]th[er]",["My father can cook curry.","私の父はカレーを作れます。"]),E("mother","母","moth·er","","m[o]th[er]",["My mother can play the piano.","私の母はピアノをひけます。"]),
+  E("grandfather","祖父","grand·fa·ther","👴","grandf[a]th[er]",["My grandfather can read a map.","私の祖父は地図を読めます。"]),E("guitar","ギター","gui·tar","🎸","g[ui]tar",["I can play the guitar.","私はギターをひけます。"]),
+  E("skate","スケートをする","","⛸️","sk[a]t[e]",["I can skate.","私はスケートができます。"]),E("curry","カレー","cur·ry","🍛","cu[rr]y",["I can cook curry.","私はカレーを作れます。"]),E("soup","スープ","","🍲","s[ou]p",["I can make miso soup.","私はみそ汁を作れます。"]),
+  E("fast","速く","","💨","f[a]st",["I can run fast.","私は速く走れます。"]),E("map","地図","","🗺️","m[a]p",["I can read a map.","私は地図を読めます。"])],
+ "3-1":[N("talent","才能","tal·ent","","t[a]l[e]nt"),N("show","ショー・見せ物","","🎪","sh[ow]"),N("perform","演じる・演奏する","per·form","","p[er]f[or]m"),N("choose","えらぶ","","","ch[oo]s[e]"),
+  N("OK","いいよ・オーケー","","👌","[O]K"),N("excited","わくわくした","ex·cit·ed","","e[xc]it[e]d"),N("Good luck!","がんばって!・幸運をいのるよ!","","🍀","G[oo]d l[u]ck!"),
+  E("wonderful","すばらしい","won·der·ful","","w[o]nderf[u]l"),E("so","とても","","","s[o]"),E("luck","運","","","l[u]ck")],
+ "3-2":[N("often","よく・しばしば","of·ten","","o[ft]en"),N("internet","インターネット","in·ter·net","🌐","int[er]n[e]t"),N("our","私たちの","","","[ou]r"),E("dancer","ダンサー","danc·er","💃","dan[ce]r")],
+ "3-3":[N("robot","ロボット","ro·bot","🤖","r[o]b[o]t"),N("rescue","救助","res·cue","🚑","resc[ue]"),N("carry","運ぶ","car·ry","","ca[rr]y",["Saizo can carry heavy things.","サイゾウは重いものを運べます。"]),
+  N("heavy","重い","heav·y","","h[ea]v[y]",["Saizo can carry heavy things.","サイゾウは重いものを運べます。"]),N("thing","もの・こと","","","[th]ing",["Saizo can carry heavy things.","サイゾウは重いものを運べます。"]),
+  N("find","見つける","","🔍","f[i]nd",["Saizo can find my key.","サイゾウは私のかぎを見つけられます。"]),N("cannot","～できない(can't と同じ)","can·not","","ca[nn]ot",["I cannot see a bird.","私には鳥が見えません。"]),
+  N("midfielder","ミッドフィルダー","mid·field·er","⚽","midf[ie]ld[er]"),N("their","彼らの・彼女らの","","","th[ei]r"),
+  E("water","水","wa·ter","💧","w[a]t[er]"),E("climb","のぼる","","🧗","cli[mb]"),E("tree","木","","🌳","tr[ee]"),E("help","助ける","","","h[e]lp"),E("people","人々","peo·ple","👥","p[eo]pl[e]"),
+  E("with","～といっしょに","","","wi[th]",["Saizo can play with me.","サイゾウは私といっしょに遊べます。"]),E("fly","飛ぶ","","","fl[y]",["Saizo can fly in the sky.","サイゾウは空を飛べます。"]),E("sky","空","","","sk[y]",["Saizo can fly in the sky.","サイゾウは空を飛べます。"]),
+  E("key","かぎ","","🔑","k[ey]",["Saizo can find my key.","サイゾウは私のかぎを見つけられます。"]),E("bird","鳥","","🐦","b[ir]d",["I can see a bird.","私には鳥が見えます。"]),E("love","大好きである","","❤️","l[o]v[e]"),E("game","試合・ゲーム","","","g[a]m[e]")],
+ "PU1-1":[N("cola","コーラ","co·la","🥤","c[o]l[a]"),N("size","サイズ・大きさ","","","s[i]z[e]"),N("medium","Mサイズ・中くらいの","me·di·um","","m[e]d[iu]m"),N("large","Lサイズ・大きい","","","l[ar]g[e]"),
+  N("or","または・それとも","","","o[r]"),N("dollar","ドル","dol·lar","💵","do[ll]ar"),N("cent","セント","","","c[e]nt"),N("meal","食事","","🍽️","m[ea]l"),N("staff","店員・スタッフ","","","sta[ff]",["I'm a staff member.","私は店員です。"]),
+  N("member","一員(staff member で店員)","mem·ber","","m[e]mb[er]",["I'm a staff member.","私は店員です。"]),N("cheeseburger","チーズバーガー","cheese·burg·er","🍔","ch[ee]seb[ur]ger",["Can I have a cheeseburger, please?","チーズバーガーを1つください。"]),
+  N("French fries","フライドポテト","","🍟","Fr[e]nch fr[ie]s",["Can I have French fries, please?","フライドポテトをください。"]),N("ginger ale","ジンジャーエール","gin·ger ale","","g[i]ng[er] al[e]",["Can I have a ginger ale, please?","ジンジャーエールを1つください。"]),
+  N("in total","合計で","in to·tal","","in tot[al]"),N("Here you are.","はい、どうぞ。","","🤲","H[er]e you ar[e]."),N("Can I","(Can I ～? で)～をもらえますか・～してもいいですか","","","C[a]n I"),
+  N("For here or to go?","店内で食べますか、持ち帰りますか。","","","F[o]r h[e]re or to g[o]?"),N("How much","いくら(ねだんをたずねる)","","💰","H[ow] m[u]ch"),
+  E("fifty","50","fif·ty","","f[i]ft[y]",["Three dollars and fifty cents, please.","3ドル50セントです。"]),E("menu","メニュー","men·u","","m[e]n[u]",["Look at the menu.","メニューを見なさい。"]),E("green","緑の","","🟢","gr[ee]n",["Can I have a green salad, please?","グリーンサラダを1つください。"]),
+  E("salad","サラダ","sal·ad","🥗","s[a]l[a]d",["Can I have a green salad, please?","グリーンサラダを1つください。"]),E("hamburger","ハンバーガー","ham·burg·er","🍔","hamb[ur]g[er]"),E("orange","オレンジ","or·ange","🍊","or[a]ng[e]",["Can I have an orange juice, please?","オレンジジュースを1つください。"]),
+  E("juice","ジュース","","🧃","j[ui]ce",["Can I have an orange juice, please?","オレンジジュースを1つください。"]),E("an","1つの(a・i・u・e・o の音の前)","","","a[n]"),E("pie","パイ","","🥧","p[ie]"),E("coffee","コーヒー","cof·fee","☕","co[ff]ee",["Can I have a coffee, please?","コーヒーを1つください。"]),
+  E("please","お願いします","","","pl[ea]s[e]"),E("small","小さい・Sサイズ","","","sma[ll]"),E("one","1つ・(前に出た)もの","","","[o]n[e]"),E("here","ここで・ここに","","","h[e]r[e]"),E("six","6","","","s[i]x"),E("twenty","20","twen·ty","","tw[e]nt[y]")],
+ "4-S":[V("isn't","is not の短縮形(～ではない)","","","isn[']t","n",["No, it isn't.","いいえ、ちがいます。"]),V("jelly","ゼリー","jel·ly","🍮","je[ll]y","n",["Is that coffee jelly?","あれはコーヒーゼリーですか。"]),
+  V("butterfly","チョウ","but·ter·fly","🦋","bu[tt]erfl[y]","n",["This is a butterfly.","これはチョウです。"]),V("zebra","シマウマ","ze·bra","🦓","z[e]br[a]","n",["That is a zebra.","あれはシマウマです。"]),
+  V("cookie","クッキー","cook·ie","🍪","c[oo]k[ie]","n",["This is a cookie.","これはクッキーです。"]),V("brand","ブランド・銘柄","","","br[a]nd","n",["This is a famous brand.","これは有名なブランドです。"]),
+  V("woman","女性","wom·an","👩","w[o]m[a]n","n",["Who is that woman?","あの女性はだれですか。"]),V("towel","タオル","tow·el","","t[ow]el","n",["This is my towel.","これは私のタオルです。"]),
+  V("runner","走る人・ランナー","run·ner","🏃","ru[nn]er","n",["She is a runner.","彼女はランナーです。"]),V("track and field","陸上競技","","","tra[ck] and f[ie]ld","n",["I like track and field.","私は陸上競技が好きです。"]),
+  V("man","男性","","👨","m[a]n","n",["Who is that man?","あの男性はだれですか。"]),V("street singer","路上で歌う歌手","street sing·er","🎤","str[ee]t s[i]nger","n",["He is a street singer.","彼は路上で歌う歌手です。"]),
+  V("boy","男の子","","👦","b[oy]","n",["Who is that boy?","あの男の子はだれですか。"]),V("court","(テニスなどの)コート","","🎾","c[ou]rt","n",["She is on the tennis court.","彼女はテニスコートにいます。"]),
+  V("classmate","クラスメート","class·mate","","cla[ss]mat[e]","n",["He is my classmate.","彼は私のクラスメートです。"]),V("years old","～歳","","","y[ea]rs [o]ld","n",["She is fifteen years old.","彼女は15歳です。"]),
+  E("elephant","ゾウ","el·e·phant","🐘","ele[ph]ant",["That is an elephant.","あれはゾウです。"]),E("horse","ウマ","","🐴","h[or]s[e]",["This is a horse.","これはウマです。"]),E("ant","アリ","","🐜","[a]nt",["This is an ant.","これはアリです。"]),E("buy","買う","","🛒","b[uy]",["I buy cookies.","私はクッキーを買います。"]),E("who","だれ","","","[wh]o",["Who is that man?","あの男性はだれですか。"]),E("she","彼女は","","","s[he]",["She is my sister.","彼女は私の姉[妹]です。"]),E("he","彼は","","","h[e]",["He is my classmate.","彼は私のクラスメートです。"]),E("famous","有名な","fa·mous","🌟","fam[ou]s",["She is a famous runner.","彼女は有名なランナーです。"]),E("year","年・歳","","","y[ea]r",["She is fifteen years old.","彼女は15歳です。"]),E("old","年をとった・古い(～ years old で ～歳)","","","[o]ld",["He is thirty years old.","彼は30歳です。"])],
+ "4-1":[V("lunch","昼食","","🍱","l[u]n[ch]"),V("ready","用意ができた","read·y","","r[ea]d[y]","n"),V("meat","肉","","🍖","m[ea]t","n"),V("fox","キツネ","","🦊","f[o]x"),V("eat","食べる","","🍴","[ea]t"),
+  V("ha-ha","ハハハ(笑い声)","","😄","h[a]-h[a]","n"),V("worry","心配する","wor·ry","","wo[rr]y","n"),V("deep-fried","油で揚げた","","","d[ee]p-fr[ie]d","n"),V("Japanese","日本の","Jap·a·nese","🇯🇵","Japan[e]s[e]"),
+  V("legend","伝説","leg·end","","l[e]g[e]nd","n"),V("favorite","いちばん好きな","fa·vor·ite","⭐","fav[o]rit[e]","e"),V("food","食べ物","","","f[oo]d")],
+ "4-2":[V("would","(Would you like ～? で)～はいかが","","","w[ou]ld","e"),V("who's","who is の短縮形(だれは～ですか)","","","who[']s","n"),V("lady","女の人","la·dy","","l[a]d[y]","n"),V("she's","she is の短縮形(彼女は～です)","","","she[']s","n"),
+  V("sister","姉・妹","sis·ter","","s[i]st[er]","e"),V("chef","シェフ・料理人","","👩‍🍳","[ch]ef","e"),V("Texas","テキサス(アメリカの州)","Tex·as","","Te[x]as","n"),V("cool","かっこいい","","😎","c[oo]l"),
+  V("cooking","料理(すること)","cook·ing","🍳","c[oo]k[i]ng"),V("dish","料理・皿","","","di[sh]"),V("excellent","すばらしい","ex·cel·lent","","exce[ll]ent"),V("traditional","伝統的な","tra·di·tion·al","","tradi[ti]onal","n"),
+  V("custard pudding","カスタードプリン","cus·tard pud·ding","🍮","cust[ar]d pu[dd]ing","n"),V("sweet","甘い","","🍬","sw[ee]t"),V("delicious","とてもおいしい","de·li·cious","😋","deli[ci]ous")],
+ "4-A":[V("got","わかった(I got it! の got)","","","g[o]t","n",["I got it!","わかった!"]),V("answer","答え","an·swer","","an[sw]er","n",["That's the right answer.","それが正しい答えです。"]),V("round","丸い","","⚪","r[ou]nd","n",["It is round.","それは丸いです。"]),
+  V("fruit","果物","","🍎","fr[ui]t","e",["It is a fruit.","それは果物です。"]),V("yellow","黄色(の)","yel·low","🟡","ye[ll]ow","e",["It is yellow.","それは黄色です。"]),V("long","長い","","","l[o]ng","e",["It is long.","それは長いです。"]),
+  V("sour","すっぱい","","🍋","s[ou]r","e",["It is sour.","それはすっぱいです。"]),V("vegetable","野菜","veg·e·ta·ble","🥦","veg[e]t[a]ble","e",["It is a vegetable.","それは野菜です。"]),V("hint","ヒント","","","h[i]nt","e",["Hint, please.","ヒントをください。"]),
+  V("right","正しい","","","r[igh]t","e",["That's right.","その通り。"]),V("drone","ドローン","","","dr[o]n[e]","n",["This is a drone.","これはドローンです。"]),V("programmer","プログラマー","pro·gram·mer","💻","progra[mm]er","n",["He is a programmer.","彼はプログラマーです。"]),
+  V("he's","he is の短縮形(彼は～です)","","","he[']s","n",["He's my uncle.","彼は私のおじです。"]),V("high school","高校","","🏫","h[igh] s[ch]ool","n",["She is a high school student.","彼女は高校生です。"]),
+  V("I got it!","わかった!","","💡","I g[o]t [i]t!","n",["I got it! It's a banana.","わかった! バナナだ。"]),V("That's right.","その通り。","","⭕","That's r[igh]t.","n",["That's right. It's a tomato.","その通り。トマトです。"]),
+  E("banana","バナナ","ba·nan·a","🍌","b[a]n[a]na",["Is it a banana?","それはバナナですか。"]),E("cherry","さくらんぼ","cher·ry","🍒","che[rr]y",["It is a cherry.","それはさくらんぼです。"]),E("tomato","トマト","to·ma·to","🍅","t[o]mat[o]",["It is a tomato.","それはトマトです。"]),E("corn","トウモロコシ","","🌽","c[or]n",["It is corn.","それはトウモロコシです。"])],
+ "5-S":[V("design","デザイン","de·sign","","des[ig]n","n",["She likes design.","彼女はデザインが好きです。"]),V("home economics","家庭科","home ec·o·nom·ics","","h[o]me econ[o]mics","n",["He likes home economics.","彼は家庭科が好きです。"]),
+  V("sew","ぬう","","🧵","s[ew]","n",["She doesn't sew.","彼女はぬいものをしません。"]),V("doesn't","does not の短縮形(～しない)","","","do[e]sn[']t","n",["He doesn't play ice hockey.","彼はアイスホッケーをしません。"]),
+  V("does","(Does ～? や答えで使う)する","","","d[oe]s","n",["Does she like drawing?","彼女は絵をかくことが好きですか。"]),V("drawing","絵をかくこと","draw·ing","🖍️","dr[aw]ing","n",["She likes drawing.","彼女は絵をかくことが好きです。"]),
+  V("his","彼の","","","h[i]s","n",["This is his bike.","これは彼の自転車です。"]),V("curry and rice","カレーライス","cur·ry and rice","🍛","cu[rr]y and ri[ce]","n",["He likes curry and rice.","彼はカレーライスが好きです。"]),
+  V("clothes","服","","👕","cl[o]th[e]s","n",["She makes clothes.","彼女は服を作ります。"]),V("Korean","韓国語・韓国の","Ko·re·an","🇰🇷","Kor[ea]n","n",["She studies Korean.","彼女は韓国語を勉強します。"]),
+  V("ice hockey","アイスホッケー","ice hock·ey","🏒","i[ce] ho[ck]ey","n",["He plays ice hockey.","彼はアイスホッケーをします。"]),V("player","選手","play·er","","pl[ay]er","e",["He is an ice hockey player.","彼はアイスホッケーの選手です。"])],
+ "5-1":[V("cousin","いとこ","cous·in","","c[ou]s[i]n"),V("live","住む","","🏠","l[i]v[e]"),V("pajamas","パジャマ","pa·ja·mas","","paj[a]m[a]s","n"),V("school uniform","制服","school u·ni·form","","s[ch]ool unif[or]m"),
+  V("Just kidding.","冗談だよ。","Just kid·ding.","😜","J[u]st ki[dd]ing.","n"),V("common","ふつうの・よくある","com·mon","","co[mm]on","n"),V("spend","過ごす","","","sp[e]nd","n"),V("photo","写真","pho·to","📷","[ph]oto"),
+  V("students","生徒(複数)","stu·dents","","st[u]d[e]nts"),V("teachers","先生(複数)","teach·ers","","t[ea]ch[er]s"),V("really","本当に","re·al·ly","","r[ea]lly"),V("funny","おもしろい","fun·ny","😆","fu[nn]y")],
+ "5-2":[V("only","～だけ","on·ly","","[o]nl[y]","n"),V("company","会社","com·pa·ny","🏢","comp[a]n[y]","n",["Some companies have Pajama Day too.","パジャマデーがある会社もあります。"]),V("companies","会社(複数)","com·pa·nies","","compan[ie]s","n"),V("work","働く","","","w[or]k","n"),V("all day","一日中","","","a[ll] d[ay]","n"),
+  V("proud","誇りに思って","","","pr[ou]d","n"),V("be proud of","～を誇りに思う","","","be pr[ou]d [o]f","n"),V("mean","意味する","","","m[ea]n","n"),V("charity","チャリティー・慈善","char·i·ty","","[ch]arit[y]","n"),V("support","支える・支援する","sup·port","🤝","su[pp]ort","n"),
+  V("uncle","おじ","un·cle","","[u]ncl[e]"),V("often","よく・しばしば","of·ten","","o[ft]en"),V("talk","話す","","💬","t[al]k","e"),V("join","参加する","","","j[oi]n"),V("sick","病気の","","","si[ck]"),
+  V("hospital","病院","hos·pi·tal","🏥","hosp[i]t[a]l"),V("wonderful","すばらしい","won·der·ful","","w[o]nderf[u]l")],
+ "5-A":[V("I'd","I would の短縮形","","","I[']d","n",["I'd like some tea.","お茶をいただきたいです。"]),V("elementary school","小学校","el·e·men·ta·ry school","🏫","elem[e]nt[a]ry school","e",["She goes to elementary school.","彼女は小学校に通っています。"]),
+  V("event","行事","e·vent","","ev[e]nt","e",["Pajama Day is a school event.","パジャマデーは学校の行事です。"]),V("likes","好きだ(like の三単現)","","","lik[es]",0,["She likes drawing.","彼女は絵をかくことが好きです。"]),
+  V("goes","行く(go の三単現)","","","g[oes]",0,["Ken goes to school by bus.","健はバスで学校に行きます。"]),V("washes","洗う(wash の三単現)","wash·es","","wash[es]",0,["He washes his face.","彼は顔を洗います。"]),
+  V("studies","勉強する(study の三単現)","stud·ies","","stud[ies]",0,["Eri studies English every day.","絵里は毎日英語を勉強します。"]),
+  N("would like to","～したい(ていねいな言い方)","","","w[ou]ld l[i]ke to",["I'd like to talk about my cousin Jenny.","いとこのジェニーについて話したいと思います。"])],
+ "PU2-1":[V("which","どちらの・どれ","","","wh[i]ch","n",["Which bike is yours?","どちらの自転車があなたのものですか。"]),
+  V("yours","あなたのもの","","","y[ou]rs","n",["Is this bike yours?","この自転車はあなたのものですか。"]),
+  V("mine","私のもの","","","m[i]n[e]","n",["It's mine.","それは私のものです。"]),
+  V("whose","だれの","","","[wh]os[e]","n",["Whose bike is this?","これはだれの自転車ですか。"]),
+  V("bike","自転車","","🚲","b[i]k[e]","n",["Whose bike is this?","これはだれの自転車ですか。"]),
+  V("hers","彼女のもの","","","h[er]s","n",["It's hers.","それは彼女のものです。"]),
+  V("ours","私たちのもの","","","[ou]rs","n",["It's ours.","それは私たちのものです。"]),
+  E("blue","青い","","🔵","bl[ue]"),E("case","ケース・入れ物(pen case で筆箱)","","","c[a]s[e]"),E("big","大きい","","","b[i]g")],
  "6-1":[V("respect","尊敬する","re·spect","","r[e]sp[e]ct"),V("tell","話す・伝える","tell","🗣️","te[ll]"),V("hour","時間(60分)","hour","⏰","[ho]ur"),
   V("across","～を横切って","a·cross","","acro[ss]"),V("savanna","サバンナ","sa·van·na","🦁","sava[nn]a"),V("tough","たいへんな","tough","","to[ugh]"),
   V("Kenya","ケニア","Ken·ya","🇰🇪","Ke[ny]a"),V("every morning","毎朝","ev·ery morn·ing","🌅","ev[e]ry m[or]ning"),V("kilometer","キロメートル","ki·lo·me·ter","📏","k[i]lom[e]t[e]r"),
@@ -376,8 +768,202 @@ const WP={1:{name:"なぞる",sub:"うすい字をなぞる(撮影しない)"},2
  3:{name:"頭文字だけ",sub:"頭文字のつづきを書く"},4:{name:"日本語→英語",sub:"何も見ないで書く"}};
 const allParts=()=>PROGRAMS.flatMap(g=>g.parts);
 const progOf=part=>PROGRAMS.find(g=>g.parts.includes(part));
+const progName=g=>g.label||("Program "+g.id);
 /* しくみ(文法)レッスン  demo:{t:タイル,h:光らせる番号,c:説明}  quiz: choice / order */
 const LESSONS={
+ 4:[
+  {id:'4A',name:'This / That と it',sub:'「これ・あれ」の文と、答えの it',
+   rule:'近くのものは This、遠くのものは That。疑問文は be動詞 is を先頭に出す。答えるときは this / that を it に言いかえる(Yes, it is. / No, it isn\'t.)。',
+   demo:[
+    {t:['This','is','yokan.'],h:[0],c:'近くのものは This(これ)。'},
+    {t:['That','is','yokan.'],h:[0],c:'遠くのものは That(あれ)。'},
+    {t:['Is','that','yokan?'],h:[0],c:'疑問文は is が先頭にジャンプ! 最後は ? になる。'},
+    {t:['No,','it','isn\'t.'],h:[1],c:'答えるときは that を it に言いかえる。'}],
+   quiz:[
+    {q:'choice',s:'___ is a drone. (手に持っているドローン)',o:['This','That'],a:'This',e:'近くのもの → This'},
+    {q:'choice',s:'Is this a dog? — No, ___ isn\'t.',o:['it','this','that'],a:'it',e:'答えでは this を it に言いかえる'},
+    {q:'choice',s:'Is that coffee jelly? — Yes, it ___.',o:['is','isn\'t'],a:'is',e:'Yes のときは is'},
+    {q:'choice',s:'This ___ kitsune udon.',o:['is','are','am'],a:'is',e:'This のあとは is'},
+    {q:'order',ja:'これはうどんですか。',en:'Is this udon?'},
+    {q:'order',ja:'これは油揚げです。',en:'This is deep-fried tofu.'}]},
+  {id:'4B',name:'He / She と Who',sub:'人を言いかえる he / she、「だれ」の who',
+   rule:'2回目からは、男の人は He、女の人は She、ものは It に言いかえる。「〜はだれですか」は、先頭に Who を置く。',
+   demo:[
+    {t:['This','is','my sister','Aki.'],h:[2],c:'my sister(私の姉[妹])は女の人。'},
+    {t:['She','is','a chef','in Texas.'],h:[0],c:'2回目からは She に言いかえる。'},
+    {t:['Who','is','this lady?'],h:[0],c:'「だれ?」とたずねるときは Who が先頭。'},
+    {t:['She\'s','my sister','Aki.'],h:[0],c:'答えは She\'s(= She is)で。'}],
+   quiz:[
+    {q:'choice',s:'This is my uncle. ___ is a programmer.',o:['He','She','It'],a:'He',e:'uncle(おじ)は男の人 → He'},
+    {q:'choice',s:'This is my sister. ___ is a high school student.',o:['He','She','It'],a:'She',e:'sister は女の人 → She'},
+    {q:'choice',s:'___ is this lady? — She\'s my sister Aki.',o:['Who','What'],a:'Who',e:'人をたずねる → Who'},
+    {q:'choice',s:'What is it? — ___ a Japanese traditional dish.',o:['It\'s','She\'s','He\'s'],a:'It\'s',e:'もの(茶わんむし)なので It\'s'},
+    {q:'order',ja:'この女の人はだれですか。',en:'Who\'s this lady?'},
+    {q:'order',ja:'彼女はテキサスでシェフをしています。',en:'She\'s a chef in Texas.'}]}
+ ],
+ 5:[
+  {id:'5A',name:'三単現の s',sub:'he / she が主語だと、動詞に s がつく',
+   rule:'主語が he / she / 1人の名前(I・you 以外の1人)のとき、一般動詞に s をつける。これを三単現の s という。I・you・2人以上のときはつけない。',
+   demo:[
+    {t:['I','play','tennis.'],h:[1],c:'主語が I なら play のまま。'},
+    {t:['She','plays','tennis.'],h:[0,1],c:'主語が She になると、play に s がついて plays!'},
+    {t:['She','lives','in New York.'],h:[1],c:'本文でも、She のあとは lives。'},
+    {t:['Students and teachers','spend','the day in pajamas.'],h:[0,1],c:'2人以上(複数)なら s はつかない。'}],
+   quiz:[
+    {q:'choice',s:'She ___ in New York.',o:['live','lives'],a:'lives',e:'She は I・you 以外の1人 → lives'},
+    {q:'choice',s:'I ___ my school uniform.',o:['like','likes'],a:'like',e:'I のときは s をつけない'},
+    {q:'choice',s:'My uncle often ___ about it.',o:['talk','talks'],a:'talks',e:'My uncle(1人)→ talks'},
+    {q:'choice',s:'Students and teachers ___ the day in pajamas.',o:['spend','spends'],a:'spend',e:'2人以上なので s はつかない'},
+    {q:'choice',s:'Ken ___ to school by bus. (go)',o:['gos','goes','go'],a:'goes',e:'go は es をつけて goes'},
+    {q:'choice',s:'Eri ___ English every day. (study)',o:['studys','studies','study'],a:'studies',e:'study は y を i にかえて studies'},
+    {q:'order',ja:'彼女はニューヨークに住んでいます。',en:'She lives in New York.'}]},
+  {id:'5B',name:'doesn\'t と Does ～?',sub:'三単現の否定文と疑問文',
+   rule:'主語が I・you 以外の1人(三単現)のとき、否定文は doesn\'t、疑問文は Does を先頭に置く。★(三単現のしるし)は does が引き受けるので、動詞は原形(もとの形)にもどる。',
+   demo:[
+    {t:['She','likes','her uniform.'],h:[1],c:'ふつうの文。主語が She なので likes(三単現の s つき)。'},
+    {t:['She','doesn\'t','like','her uniform.'],h:[1,2],c:'否定文は doesn\'t。三単現のしるしは doesn\'t が持つので、動詞は原形 like。'},
+    {t:['Does','she','like','her uniform?'],h:[0,2],c:'疑問文は Does が先頭。しるしは Does が持つので、動詞は原形 like。'},
+    {t:['No,','she','doesn\'t.'],h:[2],c:'答えは does / doesn\'t を使う。'}],
+   quiz:[
+    {q:'choice',s:'She doesn\'t ___ her school uniform.',o:['like','likes'],a:'like',e:'doesn\'t のあとは原形'},
+    {q:'choice',s:'___ he work in pajamas all day?',o:['Is','Does','Do'],a:'Does',e:'he が主語の一般動詞の疑問文 → Does'},
+    {q:'choice',s:'Does he work in pajamas? — Yes, he ___.',o:['is','does','do'],a:'does',e:'Does でたずねられたら does で答える'},
+    {q:'choice',s:'Does Jenny like her uniform? — No, she ___.',o:['doesn\'t','isn\'t','don\'t'],a:'doesn\'t',e:'No のときは doesn\'t'},
+    {q:'choice',s:'Does your brother ___ clothes?',o:['make','makes'],a:'make',e:'Does があるので、動詞は原形'},
+    {q:'order',ja:'彼は一日中パジャマで働きますか。',en:'Does he work in pajamas all day?'},
+    {q:'order',ja:'彼女は制服が好きではありません。',en:'She doesn\'t like her school uniform.'}]}
+ ],
+ 1:[
+  {id:'1A',name:'I am ～. / You are ～.',sub:'be動詞 am と are(〜です・〜ではありません)',
+   rule:'主語が I なら am、you なら are。「〜ではありません」(否定文)は、be動詞のあとに not を置く。話すときは I\'m、you\'re と短くする(短縮形)。',
+   demo:[
+    {t:['I','am','Mao.'],h:[1],c:'主語が I(私は)のとき、be動詞は am。「私は真央です。」'},
+    {t:['You','are','Mao.'],h:[1],c:'主語が You(あなたは)のときは are。'},
+    {t:["I'm",'Felipe.'],h:[0],c:"I am をちぢめると I'm。話すときはこの形が多い。"},
+    {t:['I','am','not','Mao.'],h:[2],c:'「〜ではありません」は、am のあとに not。'},
+    {t:["You're",'not','from','this city.'],h:[0,1],c:"You are not も、You're not と短くできる。"}],
+   quiz:[
+    {q:'choice',s:'I ___ Mao.',o:['am','are','is'],a:'am',e:'主語が I → am'},
+    {q:'choice',s:'You ___ Jun.',o:['am','are'],a:'are',e:'主語が you → are'},
+    {q:'choice',s:'___ Felipe. (私はフェリペです)',o:["I'm","You're","I"],a:"I'm",e:"I am の短縮形 → I'm"},
+    {q:'choice',s:"I'm ___ Mao. (私は真央ではありません)",o:['not','no',"don't"],a:'not',e:'be動詞のあとに not'},
+    {q:'choice',s:'You ___ not from this city.',o:['are','am'],a:'are',e:'主語が you → are'},
+    {q:'order',ja:'私は1年B組です。',en:'I am in 1-B.'},
+    {q:'order',ja:'ごめんなさい、私は真央ではありません。',en:"Sorry, I'm not Mao."},
+    {q:'order',ja:'あなたはこの市の出身ではありません。',en:"You're not from this city."}]},
+  {id:'1B',name:'Are you ～? / Where are you from?',sub:'be動詞の疑問文と「どこ」',
+   rule:'「〜ですか」(疑問文)は、be動詞 are を主語 you の前に出して、最後に ? をつける。答えは Yes, I am. / No, I\'m not. 場所をたずねるときは、先頭に Where を置く。',
+   demo:[
+    {t:['You','are','a new student.'],h:[1],c:'ふつうの文(肯定文)。「あなたは新入生です。」'},
+    {t:['Are','you','a new student?'],h:[0],c:'are が先頭にジャンプ! 「あなたは新入生ですか。」'},
+    {t:['Yes,','I','am.'],h:[2],c:'Are you ～? には、I am で答える。'},
+    {t:['No,',"I'm",'not.'],h:[1,2],c:"ちがうときは No, I'm not."},
+    {t:['Where','are','you','from?'],h:[0],c:'場所をたずねるときは、先頭に Where。「どこの出身ですか。」'},
+    {t:["I'm",'from','Brazil.'],h:[2],c:'Where には Yes / No ではなく、場所で答える。'}],
+   quiz:[
+    {q:'choice',s:"___ you from Australia? — No, I'm not.",o:['Are','Am','Do'],a:'Are',e:'主語が you の be動詞 → Are'},
+    {q:'choice',s:'Are you a new student? — Yes, I ___.',o:['am','are','do'],a:'am',e:'Are you ～? には I am で答える'},
+    {q:'choice',s:'Are you from Japan? — No, ___ not.',o:["I'm","you're","I"],a:"I'm",e:"No, I'm not."},
+    {q:'choice',s:"___ are you from? — I'm from the U.S.",o:['Where','When','What'],a:'Where',e:'場所をたずねる → Where'},
+    {q:'choice',s:'Where are you from? — ___',o:["I'm from Australia.",'Yes, I am.',"No, I'm not."],a:"I'm from Australia.",e:'Where には場所で答える'},
+    {q:'order',ja:'あなたは新入生ですか。',en:'Are you a new student?'},
+    {q:'order',ja:'あなたはどこの出身ですか。',en:'Where are you from?'},
+    {q:'order',ja:'私はオーストラリアの出身です。',en:"I'm from Australia."}]}
+ ],
+ 2:[
+  {id:'2A',name:'I play ～. / I don\'t play ～.',sub:'一般動詞「〜します」「〜しません」',
+   rule:'play, like, have のような動詞を一般動詞という。「〜しません」(否定文)は、動詞の前に don\'t(do not)を置く。be動詞(am・are)と一般動詞は、いっしょに使わない。',
+   demo:[
+    {t:['I','draw','pictures','every day.'],h:[1],c:'draw(かく)は一般動詞。動きを表す。'},
+    {t:['I','like','music.'],h:[1],c:'like(好きだ)のように、気持ちを表すのも一般動詞。'},
+    {t:['I','have','a dog','at home.'],h:[1],c:'have(持っている・飼っている)も一般動詞。'},
+    {t:['I',"don't",'draw','pictures.'],h:[1],c:"「〜しません」は、動詞の前に don't。"},
+    {t:['I',"don't",'like','frogs.'],h:[1],c:"don't は do not の短縮形。"}],
+   quiz:[
+    {q:'choice',s:'I ___ tennis every day.',o:['play','am','am play'],a:'play',e:'be動詞と一般動詞はいっしょに使わない'},
+    {q:'choice',s:'I ___ draw pictures. (かきません)',o:["don't",'not','am not'],a:"don't",e:"一般動詞の否定文 → don't"},
+    {q:'choice',s:'I ___ a dog at home. (飼っています)',o:['have','am','are'],a:'have',e:'「飼っている」→ 一般動詞 have'},
+    {q:'choice',s:'I ___ Mao. (私は真央です)',o:['am','play','do'],a:'am',e:'I = Mao の関係 → be動詞 am'},
+    {q:'choice',s:"I ___ like frogs. (好きではありません)",o:["don't",'am not','no'],a:"don't",e:"like は一般動詞 → don't"},
+    {q:'order',ja:'私は毎日絵をかきます。',en:'I draw pictures every day.'},
+    {q:'order',ja:'私はカエルが好きではありません。',en:"I don't like frogs."},
+    {q:'order',ja:'私はときどきピアノをひきます。',en:'I sometimes play the piano.'}]},
+  {id:'2B',name:'複数形',sub:'2つ以上のときは名詞に s',
+   rule:'ものや人が2つ以上のときは、名詞を複数形にする。ふつうは s をつける。-s・-sh・-ch・-x で終わる語は es。〈子音字 + y〉で終わる語は、y を i に変えて es。1つのときは a をつける。',
+   demo:[
+    {t:['I','have','a','dog.'],h:[2,3],c:'1つ(単数)のときは a + 名詞。'},
+    {t:['I','have','five','frogs.'],h:[3],c:'2つ以上(複数)なら、名詞に s がつく。これが複数形。'},
+    {t:['Look','at','my','notebooks!'],h:[3],c:'ノートが何冊もあるから notebooks。'},
+    {t:['I','see','two','pencils.'],h:[3],c:'数(two)のあとは複数形。'},
+    {t:['I','have','two','watches.'],h:[3],c:'ch で終わる語には es。'},
+    {t:['I','know','two','cities.'],h:[3],c:'city は y を i に変えて es。'}],
+   quiz:[
+    {q:'choice',s:'I have five ___.',o:['frogs','frog','a frog'],a:'frogs',e:'five(5)は2つ以上 → 複数形'},
+    {q:'choice',s:'I have ___ dog. (1ぴき)',o:['a','two','many'],a:'a',e:'1つ → a + 名詞'},
+    {q:'choice',s:'I see two ___.',o:['boxes','boxs','box'],a:'boxes',e:'x で終わる語 → es'},
+    {q:'choice',s:'I have three ___.',o:['classes','class','classs'],a:'classes',e:'s で終わる語 → es'},
+    {q:'choice',s:'I know two ___.',o:['cities','citys','city'],a:'cities',e:'y を i に変えて es'},
+    {q:'choice',s:'How many ___ do you see?',o:['pencils','pencil','a pencil'],a:'pencils',e:'How many のあとは複数形'},
+    {q:'order',ja:'私はカエルを5ひき飼っています。',en:'I have five frogs.'},
+    {q:'order',ja:'えんぴつが2本見えます。',en:'I see two pencils.'}]},
+  {id:'2C',name:'Do you ～? / When do you ～?',sub:'一般動詞の疑問文と「いつ」',
+   rule:'一般動詞の疑問文は、主語の前に Do を置いて、最後に ? をつける。答えは Yes, I do. / No, I don\'t. 「いつ」をたずねるときは、先頭に When を置く。',
+   demo:[
+    {t:['You','like','baseball.'],h:[1],c:'ふつうの文(肯定文)。「あなたは野球が好きです。」'},
+    {t:['Do','you','like','baseball?'],h:[0],c:'主語の前に Do を置くと疑問文。動詞 like は動かない。'},
+    {t:['Yes,','I','do.'],h:[2],c:'Do ～? には、do で答える。'},
+    {t:['No,','I',"don't."],h:[2],c:"ちがうときは No, I don't."},
+    {t:['When','do','you','play','badminton?'],h:[0],c:'「いつ」は When を先頭に。あとは疑問文の順番。'},
+    {t:['During','lunch break.'],h:[0],c:'When には、時を表すことばで答える。'}],
+   quiz:[
+    {q:'choice',s:'___ you like baseball? — Yes, I do.',o:['Do','Are','Am'],a:'Do',e:'like は一般動詞 → Do'},
+    {q:'choice',s:"___ you from Australia? — No, I'm not.",o:['Are','Do'],a:'Are',e:'be動詞の文 → Are'},
+    {q:'choice',s:'Do you walk your dog every day? — No, I ___.',o:["don't",'am not','not'],a:"don't",e:"Do ～? には do / don't で答える"},
+    {q:'choice',s:'___ do you play badminton? — During lunch break.',o:['When','Where','What'],a:'When',e:'時をたずねる → When'},
+    {q:'choice',s:'When do you walk your dog? — ___',o:['On weekends.','Yes, I do.',"No, I don't."],a:'On weekends.',e:'When には時で答える'},
+    {q:'choice',s:'When ___ you play baseball?',o:['do','are','am'],a:'do',e:'play は一般動詞 → do'},
+    {q:'order',ja:'あなたは野球が好きですか。',en:'Do you like baseball?'},
+    {q:'order',ja:'あなたはいつバドミントンをしますか。',en:'When do you play badminton?'},
+    {q:'order',ja:'私は放課後に野球をします。',en:'I play baseball after school.'}]}
+ ],
+ 3:[
+  {id:'3A',name:'can / can\'t',sub:'「〜できる」「〜できない」',
+   rule:'「〜できる」は、動詞の前に can を置く。「〜できない」は can\'t(cannot)。can のあとの動詞は、いつも原形(もとの形)。主語が何でも、can の形は変わらない。',
+   demo:[
+    {t:['I','play','the guitar.'],h:[1],c:'ふつうの文。「私はギターをひきます。」'},
+    {t:['I','can','play','the guitar.'],h:[1],c:'動詞の前に can を置くと「ひくことができる」。'},
+    {t:['I',"can't",'play','the guitar.'],h:[1],c:"「できない」は can't。"},
+    {t:['You','can','sing','well.'],h:[1],c:'主語が You でも、can は同じ形。'},
+    {t:['Saizo','can','walk','on water.'],h:[1,2],c:'主語が Saizo(I・you 以外の1人)でも can のまま。動詞も原形 walk。'}],
+   quiz:[
+    {q:'choice',s:'I ___ play the guitar. (ひけます)',o:['can','am','do'],a:'can',e:'「できる」→ can'},
+    {q:'choice',s:'I ___ eat fish. (食べられません)',o:["can't","don't can",'not can'],a:"can't",e:"「できない」→ can't"},
+    {q:'choice',s:'Saizo can ___ trees.',o:['climb','climbs'],a:'climb',e:'can のあとは原形'},
+    {q:'choice',s:'My brother ___ make a delicious omelet.',o:['can','cans','is can'],a:'can',e:'can に s はつかない'},
+    {q:'choice',s:'I can ___ the bon dance.',o:['do','does'],a:'do',e:'can のあとは原形'},
+    {q:'order',ja:'私はギターをひくことができます。',en:'I can play the guitar.'},
+    {q:'order',ja:'でもあなたはじょうずに歌えます。',en:'But you can sing well.'},
+    {q:'order',ja:'サイゾウは水の上を歩くことができます。',en:'Saizo can walk on water.'}]},
+  {id:'3B',name:'Can you ～? / What can you ～?',sub:'can の疑問文と「何を」',
+   rule:'can の疑問文は、can を主語の前に出して、最後に ? をつける。答えは Yes, I can. / No, I can\'t. 「何を〜できますか」は、先頭に What を置く。',
+   demo:[
+    {t:['You','can','dance.'],h:[1],c:'ふつうの文。「あなたはおどれます。」'},
+    {t:['Can','you','dance?'],h:[0],c:'can が先頭にジャンプ! 「あなたはおどれますか。」'},
+    {t:['Yes,','I','can.'],h:[2],c:'Can ～? には、can で答える。'},
+    {t:['No,','I',"can't."],h:[2],c:"できないときは No, I can't."},
+    {t:['What','can','you','do?'],h:[0],c:'「何を」は What を先頭に。「あなたは何ができますか。」'},
+    {t:['I','can','do','the bon dance.'],h:[1],c:'What には、できることを答える。'}],
+   quiz:[
+    {q:'choice',s:'___ you dance? — Yes, I can.',o:['Can','Do','Are'],a:'Can',e:'答えが can → Can でたずねている'},
+    {q:'choice',s:'Can you cook Japanese food? — Yes, I ___.',o:['can','do','am'],a:'can',e:'Can ～? には can で答える'},
+    {q:'choice',s:'Can you swim? — No, I ___.',o:["can't","don't",'am not'],a:"can't",e:"Can ～? には can / can't で答える"},
+    {q:'choice',s:'___ can you make? — I can make ramen.',o:['What','Where','When'],a:'What',e:'「何を」→ What'},
+    {q:'choice',s:'What can you do? — ___',o:['I can do the bon dance.','Yes, I can.',"No, I can't."],a:'I can do the bon dance.',e:'What には、できることを答える'},
+    {q:'choice',s:'What ___ you make?',o:['can','are','cans'],a:'can',e:'What のあとは can you ～ の順番'},
+    {q:'order',ja:'あなたはおどれますか。',en:'Can you dance?'},
+    {q:'order',ja:'あなたは何ができますか。',en:'What can you do?'},
+    {q:'order',ja:'私はラーメンを作ることができます。',en:'I can make ramen.'}]}
+ ],
  6:[
   {id:'6A',name:'him / her / them',sub:'「〜を・〜に」の形の代名詞',
    rule:'動詞や with(前置詞)のあとでは、目的格(〜を・に の形)を使う。he → him、she → her、they → them。',
@@ -485,6 +1071,9 @@ const VOCAB=new Set(("respect tell hour hours across savanna tough kenya every m
  "amazing dangerous attack schoolchildren safe parent parents pray safety has what's airplane way dream sometimes elephants because "+
  "sydney exactly lot unique quokka quokkas famous place koala koalas kangaroo kangaroos picture pictures small australia opera "+
  "rich helicopter seaplane scenery gorgeous land coral reef someday around heart island nature favorite beautiful barrier").split(" "));
+/* Program 1〜3・Power-Up 1 の New Words と小学校で学んだ単語も、虫食いで先に空らんにする */
+Object.keys(WORDS).forEach(k=>WORDS[k].forEach(w=>{if(!w.k&&!/^([45]|PU2)/.test(k))return;w.en.split(" ").forEach(t=>{const x=t.toLowerCase().replace(/[^a-z0-9']/g,"");
+  if(x.length<2||/^(to|you|be|me|at|in|or|here|the|for|how|can)$/.test(x)&&w.en.includes(" "))return;VOCAB.add(x);VOCAB.add(x+"s");});}));
 /* あとから空らんにする語 */
 const FUNC=new Set("a an the is are am he she it i you we they me him her his their my your to at in on of for with and too this that do does no".split(" "));
 
@@ -772,17 +1361,24 @@ function home(){
   ${setupMsg?`<div class="check" style="border:2px solid var(--ok)"><b style="color:var(--ok)">${setupMsg}</b></div>`:""}
   <div class="logorow"><h1>本文 手書き</h1>${buddy("mapb")}</div>
   <p class="sub">ポンと一緒に。しくみ(文法)→ 本文音読 → 英→日 → 日本語を見て英文を${{print:"プリントに",paper:"ノートに",screen:"画面に"}[save.mode]}書く</p>
-  ${PROGRAMS.map(g=>`<h2 class="prog">Program ${g.id}<small>${esc(g.title)}</small></h2>
-   <div class="panel"><h2>しくみを見つける <span class="sub">はじめにやろう</span></h2>
+  <div class="chipsel prognav">${PROGRAMS.map(g=>`<button data-jump="pg-${g.id}">${progName(g)}</button>`).join("")}</div>
+  ${PROGRAMS.map(g=>`<h2 class="prog" id="pg-${g.id}">${progName(g)}<small>${esc(g.title)}</small></h2>
+   ${(LESSONS[g.id]||[]).length?`<div class="panel"><h2>しくみを見つける <span class="sub">はじめにやろう</span></h2>
     ${(LESSONS[g.id]||[]).map(L=>{const d=save.lessons[L.id];return `<div class="lrow"><div class="grow"><b>${esc(L.name)}</b><div class="sub">${esc(L.sub)}${d?"　✓ クリア"+(d.miss?"(まちがい "+d.miss+")":"(ノーミス)"):""}</div></div>
       <button class="btn small ${d?"plain":""}" data-lesson="${L.id}">${d?"もう一度":"はじめる"}</button></div>`;}).join("")}
-   </div>
-   ${g.parts.map(p=>{const st=partStat(p);return `
+   </div>`:""}
+   ${g.parts.map(p=>{const st=partStat(p);if(!st.n){const wl=WORDS[p.id]||[],dn=wl.filter((_,i)=>wvOf(wid(p,i))>4&&wpOf(wid(p,i))>4).length;return `
+   <div class="panel">
+    <div class="row"><h2 class="grow">${p.name} <span class="sub">${p.pages}・${wl.length}語</span></h2>
+     <button class="btn" data-part="${p.id}">${dn===wl.length?"もう一度":"はじめる"}</button></div>
+    <div class="bar"><i style="width:${wl.length?Math.round(dn/wl.length*100):0}%"></i></div>
+    <p class="sub">単語だけの Part。声と書くの両方ができた単語 ${dn} / ${wl.length}</p>
+   </div>`;}return `
    <div class="panel">
     <div class="row"><h2 class="grow">${p.name} <span class="sub">${p.pages}・${st.n}文</span></h2>
      <button class="btn" data-part="${p.id}">${st.clear===st.n?"もう一度":"はじめる"}</button></div>
     <div class="bar"><i style="width:${st.pct}%"></i></div>
-    <p class="sub">何も見ないで書けた文 ${st.clear} / ${st.n}</p>
+    <p class="sub">何も見ないで書けた文 ${st.clear} / ${st.n}${(WORDS[p.id]||[]).length?`<br>声と書くの両方ができた単語 ${WORDS[p.id].filter((_,i)=>wvOf(wid(p,i))>4&&wpOf(wid(p,i))>4).length} / ${WORDS[p.id].length}`:""}</p>
    </div>`;}).join("")}`).join("")}
   <div class="panel">
    <h2>書き方のいい例・わるい例</h2>
@@ -791,6 +1387,7 @@ function home(){
    <p class="sub">答え合わせでは、この4つ(つづり・単語の間・大文字・ピリオドや ? )を自分でたしかめる。</p>
   </div>
   <div class="row"><button class="btn plain small" id="rec">保護者モード(2秒長押し)</button></div>`;
+  app.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});
   app.querySelectorAll("[data-part]").forEach(b=>b.onclick=()=>partScreen(allParts().find(p=>p.id===b.dataset.part)));
   app.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>{let L;for(const k in LESSONS)LESSONS[k].forEach(x=>{if(x.id===b.dataset.lesson)L=x;});startLesson(L);});
   { const b=$("#rec");let t=null;
@@ -803,6 +1400,7 @@ function home(){
 
 /* ================= 画面:Part(5つの段階) ================= */
 function partScreen(part){
+  if(!part.items.length){wordScreen(part);return;}   /* 単語だけの Part */
   const counts={};for(let s=1;s<=MAXST;s++)counts[s]=0;
   let clear=0;
   part.items.forEach((_,i)=>{const l=lvOf(sid(part,i));if(l>MAXST)clear++;else counts[l]++;});
@@ -813,7 +1411,7 @@ function partScreen(part){
   let now=-1;if(wl.length&&wvLeft)now=-3;else if(unread.length)now=0;else if(!ejDone)now=-2;else for(let s=1;s<=MAXST;s++){if(counts[s]){now=s;break;}}
   app.innerHTML=`
   <div class="top"><button class="btn plain small" id="back">← もどる</button>
-   <h1 class="grow">Program ${progOf(part).id} ${part.name} <span class="sub">${part.pages}</span></h1></div>
+   <h1 class="grow">${progName(progOf(part))} ${part.name} <span class="sub">${part.pages}</span></h1></div>
   <p class="sub">上から順に進む。まちがえた文は 1つ前の段階にもどるだけ(最初からにはならない)。</p>
   <div class="steps">書く段階の進め方：① 🎧 アプリで聞く・少しやる・音読する → ② ${save.mode==="print"?"🖨 プリントを印刷して鉛筆で書く → ③ "+(aiReady()?"📷 撮って採点":"答え合わせ"):save.mode==="paper"?"ノートに書いて答え合わせ":"画面に書いて答え合わせ"}</div>
   ${wl.length?`<div class="stage ${now===-3?"now":""} ${wvLeft||wpLeft?"":"done"}">
@@ -894,7 +1492,7 @@ function lessonIntro(L,k,S){
     <div class="buddyrow">${buddy("db")}<p class="fb bubble" id="cap">${esc(sc.c||"")}</p></div>
     ${termBar(L)}
     <div id="igate"></div>
-    <div class="row"><span class="sub" id="needread">${sc.type==="build"?"1手ごとに、文を声に出して読む。最後まで見ると進める。":sc.type==="table"?"声に出して読むと進める。":sc.type==="logic"?"ブロックを全部ひらいて、例文を読むと進める。":sc.type==="debug"?"バグを全部直して、正しい文を読むと進める。":"できた文を声に出して読むと進める。"}</span><span class="grow"></span>${k?'<button class="btn plain" id="prev">◀ もどる</button>':""}
+    <div class="row"><span class="sub" id="needread">${sc.type==="build"?"1手ごとに、文を声に出して読む。最後まで見ると進める。":sc.type==="table"?"声に出して読むと進める。":sc.type==="logic"?"ブロックを全部ひらいて、例文を読むと進める。":sc.type==="debug"?"バグを全部直して、正しい文を読むと進める。":sc.type==="pick"?"ボタンを全部タップして、文を読むと進める。":sc.type==="plural"?"2つのものを「2つ以上」にして、文を読むと進める。":"できた文を声に出して読むと進める。"}</span><span class="grow"></span>${k?'<button class="btn plain" id="prev">◀ もどる</button>':""}
      <button class="btn" id="next" disabled>${last?"1つずつ見ていく ▶":"つぎへ ▶"}</button></div></div>`;
   $("#quit").onclick=()=>{try{speechSynthesis.cancel();}catch(e){}home();};
   if(k)$("#prev").onclick=()=>lessonIntro(L,k-1,S);
@@ -904,7 +1502,7 @@ function lessonIntro(L,k,S){
   /* need(文, 読めたとき)：その文の音読の箱を出す。文なしで呼ぶと箱を消す */
   const need=(text,onPass,what)=>{const g=$("#igate");if(!g)return;if(!text){g.innerHTML="";return;}micGate(g,text,()=>{setBuddy("db","jump");const h=g.querySelector("#heard"),tx=h&&h.textContent;g.innerHTML=`<p class="heard ok" style="margin:6px 0">✓ ${esc(tx||"読めた")}</p>`;onPass&&onPass();},{what:what||"文"});};
   const hear=(text,onPass)=>{const g=$("#igate");if(g)listenGate(g,text,onPass);};
-  ({table:vizTable,morph:vizMorph,build:vizBuild,count:vizCount,vehicle:vizVehicle,logic:vizLogic,debug:vizDebug})[sc.type]($("#viz"),sc,cap,unlock,need,hear);
+  ({table:vizTable,morph:vizMorph,build:vizBuild,count:vizCount,vehicle:vizVehicle,logic:vizLogic,debug:vizDebug,pick:vizPick,plural:vizPlural})[sc.type]($("#viz"),sc,cap,unlock,need,hear);
   if(preview)unlock();
   window.scrollTo(0,0);
 }
@@ -988,6 +1586,323 @@ LESSONS[7][1].pat={
     if(/^By\b/.test(c)||/\bby (bike|bus|train|car|plane|helicopter|seaplane)\b/i.test(c))out.push("ans");
     return out.length?out:null;}};
 LESSONS[6][0].terms=["人称代名詞","主格","所有格","目的格","所有代名詞","前置詞"];
+/* ================= Program 1〜3 のしくみ：総論(動く図)・ルールのブロック・バグ直し・文の型の表 ================= */
+LESSONS[1][0].intro=[
+ {type:"pick",h:"主語で be動詞が決まる",c:"4つのボタンを順にタップしよう。主語が変わると、be動詞(黄色)が切りかわるよ。",opts:[
+   {label:"I",t:[["I","sbj"],["am","gold"],["Mao."]],say:"I am Mao.",c:"主語が I(私は)なら、be動詞は am。"},
+   {label:"You",t:[["You","sbj"],["are","gold"],["Mao."]],say:"You are Mao.",c:"主語が You(あなたは)なら、be動詞は are。"},
+   {label:"I'm",t:[["I'm","gold"],["Mao."]],say:"I'm Mao.",c:"I am をくっつけて I'm。' は a を消したしるし(短縮形)。"},
+   {label:"You're",t:[["You're","gold"],["Mao."]],say:"You're Mao.",c:"You are をくっつけて You're。' は a を消したしるし。"}]},
+ {type:"build",h:"否定文の作り方　be動詞の文",steps:[
+   {t:[["i","I","sbj"],["am","am","vb"],["m","Mao"],["p","."]],c:"ふつうの文(肯定文)。「私は真央です。」",say:"I am Mao."},
+   {t:[["i","I","sbj"],["am","am","vb"],["not","not","new"],["m","Mao"],["p","."]],c:"be動詞 am のあとに not を入れると「〜ではありません」。これが否定文。",say:"I am not Mao."},
+   {t:[["i","I'm","gold"],["not","not"],["m","Mao"],["p","."]],c:"話すときは I am をちぢめて I'm not。",say:"I'm not Mao."},
+   {t:[["i","You're","gold"],["not","not"],["m","from this city"],["p","."]],c:"You のときも同じ。You are not → You're not。",say:"You're not from this city."}]},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"ゲームのプログラムと同じ。「もし〜なら → こうする」で決まるよ。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"主語が I",t:"be動詞は am",ex:"I am Mao."},
+          {i:"主語が you",t:"be動詞は are",ex:"You are Jun."},
+          {i:"「〜ではない」と言う(否定文)",t:"be動詞のあとに not",ex:"I am not Mao."},
+          {i:"話すときに短く言う",t:"I'm / you're にちぢめる(短縮形)",ex:"I'm from Brazil."}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["I","are","Mao."],i:[1],fix:["am"],why:"主語が I なら am。"},
+        {bad:["You","am","Jun."],i:[1],fix:["are"],why:"主語が you なら are。"},
+        {bad:["I","not","am","Mao."],i:[1,2],fix:["am","not"],why:"not は be動詞 am のあとに置く。"},
+        {bad:["Im","from","Brazil."],i:[0],fix:["I'm"],why:"短縮形には ' (アポストロフィ)がいる。Im ではなく I'm。"}]}];
+LESSONS[1][0].pat={
+  rows:[["主語が I","私は"],["主語が you","あなたは"]],cols:[["肯定文","〜です"],["否定文","〜ではありません"],["短縮形","話すときの形"]],
+  cells:[[["I am 〜.","I am Mao."],["I am not 〜.","I am not Mao."],["I'm 〜. / I'm not 〜.","I'm Felipe."]],
+         [["You are 〜.","You are Jun."],["You are not 〜.","You are not Jun."],["You're 〜. / You're not 〜.","You're not from this city."]]],
+  terms:["主語","be動詞","肯定文","否定文","短縮形"],
+  rule:c=>/\bI'm\b/.test(c)?[0,2]:/\bYou're\b/i.test(c)?[1,2]:/\bI am not\b/.test(c)?[0,1]:/\bI am\b/.test(c)?[0,0]:/\byou are not\b/i.test(c)?[1,1]:/\byou are\b/i.test(c)?[1,0]:null};
+LESSONS[1][1].intro=[
+ {type:"build",h:"疑問文の作り方　be動詞の文",steps:[
+   {t:[["you","You","sbj"],["are","are","vb"],["f","from"],["j","Japan"],["p","."]],c:"ふつうの文(肯定文)。「あなたは日本の出身です。」",say:"You are from Japan."},
+   {t:[["are","Are","gold"],["you","you","sbj"],["f","from"],["j","Japan"],["p","?","gold"]],c:"are(be動詞)が先頭にジャンプ! 最後は ? に変わる。これが疑問文。「あなたは日本の出身ですか。」",say:"Are you from Japan?"},
+   {t:[["y","Yes,","new"],["i","I","sbj"],["am","am","vb"],["p","."]],c:"答えは、主語を I に変えて Yes, I am. ちがうときは No, I'm not. ",say:"Yes, I am."}]},
+ {type:"build",h:"Where の疑問文",steps:[
+   {t:[["are","Are","gold"],["you","you","sbj"],["f","from"],["j","Osaka"],["p","?"]],c:"「あなたは大阪の出身ですか。」場所(Osaka)がわかっているときのたずね方。",say:"Are you from Osaka?"},
+   {t:[["w","Where","new"],["are","are"],["you","you","sbj"],["f","from"],["p","?"]],c:"場所がわからないときは、Osaka を消して、先頭に Where(疑問詞)を置く。Are は小文字 are にもどる。",say:"Where are you from?"},
+   {t:[["i","I'm","sbj"],["f","from"],["j","Osaka","new"],["p","."]],c:"答えは Yes / No ではなく、場所を入れて言う。",say:"I'm from Osaka."}]},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"疑問文づくりも「もし〜なら → こうする」。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"be動詞(are)の文を疑問文にする",t:"are を主語の前へ動かす",ex:"Are you a new student?"},
+          {i:"Are you 〜? に「はい」と答える",t:"Yes, I am.",ex:"Yes, I am."},
+          {i:"Are you 〜? に「いいえ」と答える",t:"No, I'm not.",ex:"No, I'm not."},
+          {i:"場所をたずねる",t:"先頭に Where を足す",ex:"Where are you from?"}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["You","are","from","Australia?"],i:[0,1],fix:["Are","you"],why:"疑問文は be動詞 are を主語 you の前に置く。"},
+        {bad:["Where","you","are","from?"],i:[1,2],fix:["are","you"],why:"Where のあとは疑問文の順番。are you。"},
+        {bad:["Yes,","I","are."],i:[2],fix:["am."],why:"主語 I の be動詞は am。"},
+        {bad:["Yes,","I'm","from","Brazil."],i:[0],fix:[""],why:"Where には Yes / No をつけずに、場所で答える。"}]}];
+LESSONS[1][1].pat={
+  rows:[["be動詞の文","am・are を使う"]],cols:[["肯定文","ふつうの文"],["疑問文","たずねる文"],["Where の疑問文","場所をたずねる"]],
+  cells:[[["You are 〜.","You are from Japan."],["Are you 〜?","Are you from Japan?"],["Where are you 〜?","Where are you from?"]]],
+  ans:["答え：Yes, I am. / No, I'm not.　Where には場所で答える。","I'm from Brazil."],
+  terms:["主語","be動詞","肯定文","疑問文","疑問詞"],
+  rule:c=>/^Where are\b/i.test(c)?[0,2]:/^Are you\b/i.test(c)?[0,1]:/^(Yes|No),/i.test(c)||/^I'm from\b/.test(c)?"ans":/^(You are|You're)\b/.test(c)?[0,0]:null};
+LESSONS[2][0].intro=[
+ {type:"pick",h:"動詞は2種類ある",c:"4つのボタンを順にタップしよう。be動詞と一般動詞のちがいを見てね。",opts:[
+   {label:"be動詞",t:[["I","sbj"],["am","gold"],["Mao."]],say:"I am Mao.",c:"be動詞(am・are)は「I = Mao」の関係を表す。"},
+   {label:"一般動詞(動き)",t:[["I","sbj"],["play","vb"],["tennis."]],say:"I play tennis.",c:"play(する)は一般動詞。「〜する」という動きを表す。"},
+   {label:"一般動詞(気持ち)",t:[["I","sbj"],["like","vb"],["music."]],say:"I like music.",c:"like(好きだ)も一般動詞。気持ちを表す。"},
+   {label:"一般動詞(持つ)",t:[["I","sbj"],["have","vb"],["a dog."]],say:"I have a dog.",c:"have(持っている・飼っている)も一般動詞。"}]},
+ {type:"build",h:"否定文の作り方　一般動詞の文",steps:[
+   {t:[["i","I","sbj"],["v","play","vb"],["t","tennis"],["p","."]],c:"ふつうの文(肯定文)。「私はテニスをします。」",say:"I play tennis."},
+   {t:[["i","I","sbj"],["do","do not","new"],["v","play","vb"],["t","tennis"],["p","."]],c:"一般動詞の前に do not を入れると「〜しません」。これが否定文。",say:"I do not play tennis."},
+   {t:[["i","I","sbj"],["do","don't","gold"],["v","play","vb"],["t","tennis"],["p","."]],c:"話すときは do not をちぢめて don't。",say:"I don't play tennis."}]},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"動詞の種類で、否定文の作り方が決まる。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"「〜です」(= の関係)を言う",t:"be動詞　am / are",ex:"I am Mao."},
+          {i:"「〜します」(動き・気持ち)を言う",t:"一般動詞　play / like / have",ex:"I play tennis."},
+          {i:"一般動詞の文を否定文にする",t:"動詞の前に don't",ex:"I don't play tennis."},
+          {i:"be動詞の文を否定文にする",t:"be動詞のあとに not",ex:"I am not Mao."}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["I","am","play","tennis."],i:[1],fix:[""],why:"be動詞と一般動詞はいっしょに使わない。am はいらない。"},
+        {bad:["I","not","draw","pictures."],i:[1],fix:["don't"],why:"一般動詞の否定文は don't。not だけではだめ。"},
+        {bad:["I","like","don't","frogs."],i:[1,2],fix:["don't","like"],why:"don't は動詞の前に置く。"},
+        {bad:["I","don't","am","Mao."],i:[1,2],fix:["am","not"],why:"be動詞の否定文は am not。don't は使わない。"}]}];
+LESSONS[2][0].pat={
+  rows:[["be動詞の文","am・are(= の関係)"],["一般動詞の文","play, like, have など"]],cols:[["肯定文","ふつうの文"],["否定文","〜ではない・〜しない"]],
+  cells:[[["主語 am / are 〜.","I am Mao."],["主語 am / are not 〜.","I am not Mao."]],
+         [["主語 動詞 〜.","I play tennis."],["主語 don't 動詞 〜.","I don't play tennis."]]],
+  terms:["be動詞","一般動詞","肯定文","否定文","短縮形"],
+  rule:c=>/\b(am|are)\b|I'm|You're/i.test(c)?[0,/\bnot\b/.test(c)?1:0]:[1,/don't|do not/i.test(c)?1:0]};
+LESSONS[2][1].intro=[
+ {type:"plural",h:"数がふえると、名詞の形が変わる",
+  c:"＋ と − で数を変えてみよう。上のボタンで、ものも変えられるよ。名詞のおしり(黄色)を見てね。"},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"数と、単語の終わり方で決まるルールだ。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"1つ(単数)",t:"a + 名詞",ex:"I have a dog."},
+          {i:"2つ以上(複数)",t:"名詞 + s",ex:"I have five frogs."},
+          {i:"-s, -sh, -ch, -x で終わる語",t:"es をつける",ex:"I have two watches."},
+          {i:"〈子音字 + y〉で終わる語",t:"y を i に変えて es",ex:"I know two cities."}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["I","have","five","frog."],i:[3],fix:["frogs."],why:"five(5)は2つ以上。複数形 frogs にする。"},
+        {bad:["I","see","two","boxs."],i:[3],fix:["boxes."],why:"x で終わる語は es。boxes。"},
+        {bad:["I","know","two","citys."],i:[3],fix:["cities."],why:"city は y を i に変えて es。cities。"},
+        {bad:["I","have","a","dogs."],i:[3],fix:["dog."],why:"a は1つのとき。複数形の s はつけない。"}]}];
+LESSONS[2][1].pat={
+  rows:[["s をつける","ほとんどの語"],["es をつける","-s, -sh, -ch, -x で終わる語"],["y → ies","〈子音字 + y〉で終わる語"]],cols:[["単数","1つ"],["複数","2つ以上"]],
+  cells:[[["a frog","a girl / a cup"],["frogs","girls / cups"]],[["a box","a class / a watch"],["boxes","classes / watches"]],[["a city",""],["cities",""]]],
+  terms:["名詞","単数","複数","複数形","子音字"],
+  rule:c=>/\b(boxes|classes|watches)\b/.test(c)?[1,1]:/\bcities\b/.test(c)?[2,1]:/\b(frogs|pencils|notebooks|books|pictures|dogs|girls|cups|flowers)\b/.test(c)?[0,1]:/\ba (dog|frog|girl|cup|pencil)\b/.test(c)?[0,0]:null};
+LESSONS[2][2].intro=[
+ {type:"build",h:"疑問文の作り方①　be動詞の文(Program 1 の復習)",steps:[
+   {t:[["you","You","sbj"],["are","are","vb"],["f","from Japan"],["p","."]],c:"be動詞の文。「あなたは日本の出身です。」",say:"You are from Japan."},
+   {t:[["are","Are","gold"],["you","you","sbj"],["f","from Japan"],["p","?","gold"]],c:"be動詞の文は、are が先頭にジャンプして疑問文になった。",say:"Are you from Japan?"}]},
+ {type:"build",h:"疑問文の作り方②　一般動詞の文",steps:[
+   {t:[["you","You","sbj"],["v","play","vb"],["t","tennis"],["p","."]],c:"一般動詞の文。「あなたはテニスをします。」be動詞がないので、ジャンプするものがない。",say:"You play tennis."},
+   {t:[["do","Do","new"],["you","you","sbj"],["v","play","vb"],["t","tennis"],["p","?","gold"]],c:"かわりに、先頭に Do を置く。動詞 play は動かない。最後は ? に変わる。",say:"Do you play tennis?"},
+   {t:[["y","Yes,","new"],["i","I","sbj"],["do","do","gold"],["p","."]],c:"答えも do を使う。Yes, I do. ちがうときは No, I don't. ",say:"Yes, I do."}]},
+ {type:"build",h:"When の疑問文",steps:[
+   {t:[["do","Do","gold"],["you","you","sbj"],["v","play","vb"],["s","soccer"],["on","on Sundays"],["p","?"]],c:"「あなたは日曜日にサッカーをしますか。」時(on Sundays)がわかっているときのたずね方。",say:"Do you play soccer on Sundays?"},
+   {t:[["w","When","new"],["do","do"],["you","you","sbj"],["v","play","vb"],["s","soccer"],["p","?"]],c:"時がわからないときは、on Sundays を消して、先頭に When(疑問詞)を置く。Do は小文字 do にもどる。",say:"When do you play soccer?"},
+   {t:[["on","On Sundays","new"],["p","."]],c:"答えは Yes / No ではなく、時を表すことばで言う。",say:"On Sundays."}]},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"動詞の種類で、疑問文の作り方が決まる。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"be動詞(am・are)の文を疑問文にする",t:"be動詞を先頭へ動かす",ex:"Are you from Japan?"},
+          {i:"一般動詞の文を疑問文にする",t:"先頭に Do を置く(動詞は動かさない)",ex:"Do you like baseball?"},
+          {i:"Do you 〜? に答える",t:"Yes, I do. / No, I don't.",ex:"No, I don't."},
+          {i:"「いつ」をたずねる",t:"先頭に When を足す",ex:"When do you play badminton?"}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["Are","you","like","baseball?"],i:[0],fix:["Do"],why:"like は一般動詞。Are ではなく Do を置く。"},
+        {bad:["Do","you","from","Australia?"],i:[0],fix:["Are"],why:"from Australia は「= の関係」。be動詞 Are を使う。"},
+        {bad:["When","you","do","play","badminton?"],i:[1,2],fix:["do","you"],why:"When のあとは疑問文の順番。do you。"},
+        {bad:["No,","I","not."],i:[2],fix:["don't."],why:"Do you 〜? には do / don't で答える。No, I don't."}]}];
+LESSONS[2][2].pat={
+  rows:[["be動詞の文","am・are を使う"],["一般動詞の文","play, like など"]],cols:[["肯定文","ふつうの文"],["疑問文","たずねる文"],["疑問詞の疑問文","Where / When"]],
+  cells:[[["You are 〜.","You are from Japan."],["Are you 〜?","Are you from Japan?"],["Where are you 〜?","Where are you from?"]],
+         [["You 動詞 〜.","You play tennis."],["Do you 動詞 〜?","Do you play tennis?"],["When do you 動詞 〜?","When do you play tennis?"]]],
+  ans:["答え：Yes, I do. / No, I don't.　When には時で答える。","After school."],
+  terms:["be動詞","一般動詞","肯定文","疑問文","疑問詞"],
+  rule:c=>/^When do\b/i.test(c)?[1,2]:/^Where are\b/i.test(c)?[0,2]:/^Do\b/.test(c)?[1,1]:/^Are\b/.test(c)?[0,1]:/^(Yes|No), I do/i.test(c)||/^(On|After|During|Before)\b/.test(c)?"ans":/^(Yes|No),/i.test(c)?null:/\b(am|are)\b|I'm|You're/i.test(c)?[0,0]:[1,0]};
+LESSONS[3][0].intro=[
+ {type:"pick",h:"can を入れると「できる」になる",c:"4つのボタンを順にタップしよう。can(黄色)が入る場所を見てね。",opts:[
+   {label:"する",t:[["I","sbj"],["swim.","vb"]],say:"I swim.",c:"ふつうの文。「私は泳ぎます。」"},
+   {label:"できる",t:[["I","sbj"],["can","gold"],["swim.","vb"]],say:"I can swim.",c:"動詞の前に can を入れると「泳ぐことができる」。can は助動詞。"},
+   {label:"できない",t:[["I","sbj"],["can't","gold"],["swim.","vb"]],say:"I can't swim.",c:"can を can't に変えると「泳げない」。"},
+   {label:"主語が Saizo",t:[["Saizo","sbj"],["can","gold"],["climb","vb"],["trees."]],say:"Saizo can climb trees.",c:"主語が変わっても can は can のまま。climb も原形(もとの形)のまま。"}]},
+ {type:"build",h:"否定文の作り方　can の文",steps:[
+   {t:[["i","I","sbj"],["can","can","gold"],["v","see","vb"],["b","a bird"],["p","."]],c:"ふつうの文(肯定文)。「私には鳥が見えます。」",say:"I can see a bird."},
+   {t:[["i","I","sbj"],["can","can't","new"],["v","see","vb"],["b","a bird"],["p","."]],c:"can のかわりに can't を使うと「見えません」。これが否定文。",say:"I can't see a bird."},
+   {t:[["i","I","sbj"],["can","cannot","new"],["v","see","vb"],["b","a bird"],["p","."]],c:"can't は cannot と書くこともできる。cannot は1語で書く。",say:"I cannot see a bird."}]},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"can のルールは、主語が変わっても同じ。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"「〜できる」と言う",t:"動詞の前に can",ex:"I can play the guitar."},
+          {i:"「〜できない」と言う",t:"can を can't(cannot)にする",ex:"I can't eat fish."},
+          {i:"can のあとの動詞",t:"いつも原形(s をつけない)",ex:"Saizo can climb trees."},
+          {i:"主語が I・you 以外の1人",t:"can はそのまま(cans にしない)",ex:"My grandmother can sing well."}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["I","play","can","the guitar."],i:[1,2],fix:["can","play"],why:"can は動詞の前に置く。"},
+        {bad:["Saizo","cans","walk","on water."],i:[1],fix:["can"],why:"can に s はつかない。主語が何でも can。"},
+        {bad:["Saizo","can","climbs","trees."],i:[2],fix:["climb"],why:"can のあとの動詞は原形。climb。"},
+        {bad:["I","don't","can","eat","fish."],i:[1,2],fix:["can't",""],why:"「できない」は can't。don't はいらない。"}]}];
+LESSONS[3][0].pat={
+  rows:[["一般動詞の文","play, make など"],["can の文","助動詞 can を使う"]],cols:[["肯定文","ふつうの文"],["否定文","〜しない・〜できない"],["疑問文","たずねる文"]],
+  cells:[[["主語 動詞 〜.","I play the guitar."],["主語 don't 動詞 〜.","I don't play the guitar."],["Do 主語 動詞 〜?","Do you play the guitar?"]],
+         [["主語 can 原形 〜.","I can play the guitar."],["主語 can't 原形 〜.","I can't play the guitar."],["Can 主語 原形 〜?","Can you play the guitar?"]]],
+  terms:["助動詞","一般動詞","原形","肯定文","否定文"],
+  rule:c=>/^Can\b/.test(c)?[1,2]:/can't|cannot/i.test(c)?[1,1]:/\bcan\b/i.test(c)?[1,0]:/^Do\b/.test(c)?[0,2]:/don't/i.test(c)?[0,1]:[0,0]};
+LESSONS[3][1].intro=[
+ {type:"build",h:"疑問文の作り方　can の文",steps:[
+   {t:[["you","You","sbj"],["can","can","vb"],["v","see"],["b","a bird"],["p","."]],c:"ふつうの文(肯定文)。「あなたには鳥が見えます。」",say:"You can see a bird."},
+   {t:[["can","Can","gold"],["you","you","sbj"],["v","see"],["b","a bird"],["p","?","gold"]],c:"can(助動詞)が先頭にジャンプ! 最後は ? に変わる。be動詞のときと同じ動きだ。",say:"Can you see a bird?"},
+   {t:[["y","Yes,","new"],["i","I","sbj"],["can","can","vb"],["p","."]],c:"答えも can を使う。Yes, I can. できないときは No, I can't. ",say:"Yes, I can."}]},
+ {type:"build",h:"What の疑問文",steps:[
+   {t:[["can","Can","gold"],["you","you","sbj"],["v","see"],["b","a bird"],["p","?"]],c:"「あなたには鳥が見えますか。」見えるもの(a bird)がわかっているときのたずね方。",say:"Can you see a bird?"},
+   {t:[["w","What","new"],["can","can"],["you","you","sbj"],["v","see"],["p","?"]],c:"何が見えるかわからないときは、a bird を消して、先頭に What(疑問詞)を置く。Can は小文字 can にもどる。",say:"What can you see?"},
+   {t:[["i","I","sbj"],["can","can","vb"],["v","see"],["b","a bird","new"],["p","."]],c:"答えは Yes / No ではなく、見えるものを入れて言う。",say:"I can see a bird."}]},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"たずね方と答え方のルール。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"can の文を疑問文にする",t:"can を先頭へ動かす",ex:"Can you dance?"},
+          {i:"Can you 〜? に答える",t:"Yes, I can. / No, I can't.",ex:"Yes, I can."},
+          {i:"「何を」とたずねる",t:"先頭に What を足す",ex:"What can you make?"},
+          {i:"What 〜? に答える",t:"Yes / No ではなく、ものを答える",ex:"I can make ramen."}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["You","can","dance?"],i:[0,1],fix:["Can","you"],why:"疑問文は can を主語 you の前に置く。"},
+        {bad:["Do","you","can","swim?"],i:[0,2],fix:["Can",""],why:"can の文に Do はいらない。can を先頭に動かす。"},
+        {bad:["What","you","can","do?"],i:[1,2],fix:["can","you"],why:"What のあとは疑問文の順番。can you。"},
+        {bad:["Yes,","I","do."],i:[2],fix:["can."],why:"Can you 〜? には can で答える。Yes, I can."}]}];
+LESSONS[3][1].pat={
+  rows:[["be動詞の文","am・are(Program 1)"],["一般動詞の文","play など(Program 2)"],["can の文","助動詞 can(Program 3)"]],cols:[["疑問文","たずねる文"],["疑問詞の疑問文","Where / When / What"],["答え","Yes のとき"]],
+  cells:[[["Are you 〜?","Are you from Japan?"],["Where are you 〜?","Where are you from?"],["Yes, I am.",""]],
+         [["Do you 動詞 〜?","Do you play tennis?"],["When do you 動詞 〜?","When do you play tennis?"],["Yes, I do.",""]],
+         [["Can you 原形 〜?","Can you dance?"],["What can you 原形 〜?","What can you do?"],["Yes, I can.",""]]],
+  terms:["助動詞","原形","疑問文","疑問詞"],
+  rule:c=>/^What can\b/i.test(c)?[2,1]:/^Can\b/.test(c)?[2,0]:/\bI can('t)?\W*$/.test(c)?[2,2]:/^Are\b/.test(c)?[0,0]:/^Do\b/.test(c)?[1,0]:null};
+
+/* ================= Program 4・5 のしくみ：総論(動く図)・ルールのブロック・バグ直し・文の型の表 ================= */
+LESSONS[4][0].intro=[
+ {type:"pick",h:"近くは This、遠くは That",c:"3つのボタンを順にタップしよう。ものの場所で、最初のことば(黄色)が変わるよ。",opts:[
+   {label:"👇 近く",t:[["This","gold"],["is"],["a drone."]],say:"This is a drone.",c:"自分の近くにあるものは This(これ)。"},
+   {label:"👉 遠く",t:[["That","gold"],["is"],["a drone."]],say:"That is a drone.",c:"はなれたところにあるものは That(あれ)。"},
+   {label:"答え",t:[["Yes,"],["it","gold"],["is."]],say:"Yes, it is.",c:"答えるときは、this も that も it(それ)に言いかえる。"}]},
+ {type:"build",h:"疑問文の作り方　is の文",steps:[
+   {t:[["this","This","sbj"],["is","is","vb"],["u","udon"],["p","."]],c:"ふつうの文(肯定文)。「これはうどんです。」",say:"This is udon."},
+   {t:[["is","Is","gold"],["this","this","sbj"],["u","udon"],["p","?","gold"]],c:"is(be動詞)が先頭にジャンプ! 最後は ? に変わる。「これはうどんですか。」",say:"Is this udon?"},
+   {t:[["y","Yes,","new"],["this","it","sbj"],["is","is","vb"],["p","."]],c:"答えでは this を it に言いかえる。ちがうときは No, it isn't.",say:"Yes, it is."}]},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"ゲームのプログラムと同じ。「もし〜なら → こうする」で決まるよ。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"近くのものを言う",t:"This is 〜.",ex:"This is deep-fried tofu."},
+          {i:"遠くのものを言う",t:"That is 〜.",ex:"That is yokan."},
+          {i:"たずねる(疑問文にする)",t:"is を先頭へ動かす",ex:"Is this udon?"},
+          {i:"答える",t:"this / that を it に言いかえる",ex:"No, it isn't."}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["This","is","udon?"],i:[0,1],fix:["Is","this"],why:"疑問文は be動詞 is を先頭に置く。"},
+        {bad:["Yes,","this","is."],i:[1],fix:["it"],why:"答えでは this を it に言いかえる。"},
+        {bad:["No,","it","is."],i:[2],fix:["isn't."],why:"No のときは isn't(is not)。"},
+        {bad:["This","are","deep-fried tofu."],i:[1],fix:["is"],why:"This のあとの be動詞は is。"}]}];
+LESSONS[4][0].pat={
+  rows:[["近くのもの","This(これ)"],["遠くのもの","That(あれ)"]],cols:[["肯定文","ふつうの文"],["疑問文","たずねる文"],["答え","it に言いかえる"]],
+  cells:[[["This is 〜.","This is udon."],["Is this 〜?","Is this udon?"],["Yes, it is. / No, it isn't.",""]],
+         [["That is 〜.","That is yokan."],["Is that 〜?","Is that yokan?"],["Yes, it is. / No, it isn't.",""]]],
+  terms:["be動詞","肯定文","疑問文"],
+  rule:c=>/^Is this\b/i.test(c)?[0,1]:/^Is that\b/i.test(c)?[1,1]:/^This is\b/.test(c)?[0,0]:/^That is\b/.test(c)?[1,0]:/\bit (is|isn't)\W*$/i.test(c)?[[0,2],[1,2]]:null};
+LESSONS[4][1].intro=[
+ {type:"pick",h:"2回目からは、言いかえる",c:"4つのボタンを順にタップしよう。だれ(何)の話かで、最初のことば(黄色)が変わるよ。",opts:[
+   {label:"男の人",t:[["He","gold"],["is"],["a programmer."]],say:"He is a programmer.",c:"my uncle(おじ)のような男の人は、2回目から He(彼は)。"},
+   {label:"女の人",t:[["She","gold"],["is"],["a chef."]],say:"She is a chef.",c:"my sister(姉・妹)のような女の人は、2回目から She(彼女は)。"},
+   {label:"もの",t:[["It","gold"],["is"],["a Japanese dish."]],say:"It is a Japanese dish.",c:"chawan-mushi のようなものは、2回目から It(それは)。"},
+   {label:"短縮形",t:[["She's","gold"],["my sister."]],say:"She's my sister.",c:"She is をくっつけて She's。He is は He's、It is は It's。"}]},
+ {type:"build",h:"Who の疑問文",steps:[
+   {t:[["is","Is","gold"],["l","this lady","sbj"],["s","your sister"],["p","?"]],c:"「この女の人はあなたのお姉さん[妹]ですか。」だれなのか見当がついているときのたずね方。",say:"Is this lady your sister?"},
+   {t:[["w","Who","new"],["is","is"],["l","this lady","sbj"],["p","?"]],c:"だれなのかわからないときは、your sister を消して、先頭に Who(疑問詞)を置く。",say:"Who is this lady?"},
+   {t:[["l","She's","sbj"],["s","my sister Aki","new"],["p","."]],c:"答えでは this lady を She に言いかえる。She's は She is の短縮形。",say:"She's my sister Aki."}]},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"だれ(何)の話かで決まるルールだ。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"男の人を言いかえる",t:"He",ex:"He is a programmer."},
+          {i:"女の人を言いかえる",t:"She",ex:"She's a chef in Texas."},
+          {i:"ものを言いかえる",t:"It",ex:"It's a Japanese traditional dish."},
+          {i:"「だれ」とたずねる",t:"先頭に Who を置く",ex:"Who's this lady?"}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["This is my sister.","He","is","a chef."],i:[1],fix:["She"],why:"sister は女の人。He ではなく She。"},
+        {bad:["This is my uncle.","She","is","a programmer."],i:[1],fix:["He"],why:"uncle は男の人。She ではなく He。"},
+        {bad:["What","is","this lady?"],i:[0],fix:["Who"],why:"人をたずねるのは Who。What は「何」。"},
+        {bad:["Who","this lady","is?"],i:[1,2],fix:["is","this lady?"],why:"Who のあとは疑問文の順番。is が先。"}]}];
+LESSONS[4][1].pat={
+  rows:[["男の人","my uncle, Ken など"],["女の人","my sister, Aki など"],["もの","udon, this など"]],cols:[["言いかえた形","2回目から"],["短縮形","話すときの形"]],
+  cells:[[["He is 〜.","He is a programmer."],["He's 〜.","He's my uncle."]],[["She is 〜.","She is a chef."],["She's 〜.","She's my sister."]],[["It is 〜.","It is a Japanese dish."],["It's 〜.","It's delicious."]]],
+  ans:["「だれ」とたずねる：Who is 〜? / Who's 〜?","Who's this lady?"],
+  terms:["be動詞","短縮形","疑問詞"],
+  rule:c=>{const o=[];if(/\bHe's\b/.test(c))o.push([0,1]);else if(/\bHe is\b/.test(c))o.push([0,0]);if(/\bShe's\b/.test(c))o.push([1,1]);else if(/\bShe is\b/.test(c))o.push([1,0]);
+    if(/\bIt's\b/i.test(c))o.push([2,1]);else if(/\bIt is\b/.test(c))o.push([2,0]);if(/^Who/.test(c))o.push("ans");return o.length?o:null;}};
+LESSONS[5][0].intro=[
+ {type:"pick",h:"主語で、動詞の形が変わる",c:"4つのボタンを順にタップしよう。動詞(黄色)に s がつくのは、どの主語のときかな。",opts:[
+   {label:"I",t:[["I","sbj"],["play","gold"],["tennis."]],say:"I play tennis.",c:"主語が I のときは、動詞はそのまま。"},
+   {label:"You",t:[["You","sbj"],["play","gold"],["tennis."]],say:"You play tennis.",c:"主語が You のときも、動詞はそのまま。"},
+   {label:"She",t:[["She","sbj"],["plays","gold"],["tennis."]],say:"She plays tennis.",c:"主語が She(I・you 以外の1人)だと、動詞に s がつく。これが三単現の s。"},
+   {label:"Students",t:[["Students","sbj"],["play","gold"],["tennis."]],say:"Students play tennis.",c:"主語が2人以上(複数)のときは、s はつかない。"}]},
+ {type:"pick",h:"s のつけ方は3通り",c:"4つのボタンを順にタップしよう。名詞の複数形(Program 2)と同じつけ方だよ。",opts:[
+   {label:"like",t:[["She","sbj"],["likes","gold"],["music."]],say:"She likes music.",c:"ふつうは s をつける。like → likes。"},
+   {label:"go",t:[["Ken","sbj"],["goes","gold"],["to school."]],say:"Ken goes to school.",c:"o で終わる語は es。go → goes。"},
+   {label:"wash",t:[["He","sbj"],["washes","gold"],["his face."]],say:"He washes his face.",c:"-s, -sh, -ch, -x で終わる語も es。wash → washes。"},
+   {label:"study",t:[["Eri","sbj"],["studies","gold"],["English."]],say:"Eri studies English.",c:"〈子音字 + y〉で終わる語は、y を i に変えて es。study → studies。"}]},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"主語で決まるルールだ。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"主語が I・you",t:"動詞はそのまま",ex:"I play tennis."},
+          {i:"主語が I・you 以外の1人(三単現)",t:"動詞に s をつける",ex:"She lives in New York."},
+          {i:"主語が2人以上(複数)",t:"動詞はそのまま",ex:"Students and teachers spend the day in pajamas."},
+          {i:"動詞が go や wash",t:"es をつける",ex:"Ken goes to school by bus."},
+          {i:"動詞が study(子音字 + y)",t:"y を i に変えて es",ex:"Eri studies English every day."}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["She","live","in New York."],i:[1],fix:["lives"],why:"主語 She は I・you 以外の1人。動詞に s をつける。"},
+        {bad:["I","likes","my school uniform."],i:[1],fix:["like"],why:"主語が I のときは s をつけない。"},
+        {bad:["Ken","gos","to school by bus."],i:[1],fix:["goes"],why:"go には es をつける。goes。"},
+        {bad:["Eri","studys","English every day."],i:[1],fix:["studies"],why:"study は y を i に変えて es。studies。"}]}];
+LESSONS[5][0].pat={
+  rows:[["主語が I・you・複数","I, you, students など"],["主語が I・you 以外の1人 ★","he, she, Ken など(三単現)"]],cols:[["肯定文","ふつうの文"]],
+  cells:[[["主語 動詞 〜.","I play tennis."]],[["主語 動詞 + s 〜.","She plays tennis."]]],
+  terms:["主語","一般動詞","三単現","単数","複数"],
+  rule:c=>/^(She|He|It|Ken|Eri|Jenny|My uncle)\b/.test(c)?[1,0]:[0,0]};
+LESSONS[5][1].intro=[
+ {type:"build",h:"否定文の作り方　三単現の文",steps:[
+   {t:[["she","She","sbj"],["v","likes","vb hj"],["m","★","star j"],["u","her uniform"],["p","."]],c:"ふつうの文。主語が She なので、動詞に三単現の s がついて likes。この s を ★ で表すよ。",say:"She likes her uniform."},
+   {t:[["she","She","sbj"],["d","doesn't","gold hj"],["m","★","star j"],["v","like","vb"],["u","her uniform"],["p","."]],c:"否定文は doesn't を動詞の前に置く。★(三単現のしるし)は doesn't が引き受けるので、動詞は原形 like にもどる。",say:"She doesn't like her uniform."}]},
+ {type:"build",h:"疑問文の作り方　三単現の文",steps:[
+   {t:[["he","He","sbj"],["v","works","vb hj"],["m","★","star j"],["u","in pajamas"],["p","."]],c:"ふつうの文。主語が He なので works。",say:"He works in pajamas."},
+   {t:[["do","Do","new"],["he","he","sbj"],["v","works","vb hj"],["m","★","star j"],["u","in pajamas"],["p","?","gold"]],c:"一般動詞の疑問文は、先頭に Do を置く。でも、まだ完成じゃない…",say:""},
+   {t:[["do","Does","gold hj"],["m","★","star j"],["he","he","sbj"],["v","work","vb"],["u","in pajamas"],["p","?"]],c:"★(三単現のしるし)は Do が引き受けて Does になる。動詞は ★ が外れて、原形 work にもどる。",say:"Does he work in pajamas?"},
+   {t:[["y","Yes,","new"],["he","he","sbj"],["do","does","gold hj"],["m","★","star j"],["p","."]],c:"答えも does を使う。Yes, he does. ちがうときは No, he doesn't.",say:"Yes, he does."}]},
+ {type:"logic",h:"ルールをプログラムふうに書くと",c:"主語で、do と does を使い分ける。ブロックをタップして、例文を読もう。",
+  blocks:[{i:"主語が I・you で「〜しない」",t:"don't + 動詞",ex:"I don't like frogs."},
+          {i:"主語が I・you 以外の1人で「〜しない」",t:"doesn't + 原形",ex:"She doesn't like her school uniform."},
+          {i:"主語が I・you 以外の1人でたずねる",t:"Does + 主語 + 原形 〜?",ex:"Does he work in pajamas all day?"},
+          {i:"Does 〜? に答える",t:"does / doesn't を使う",ex:"Yes, he does."}]},
+ {type:"debug",h:"バグを見つけて直そう",c:"下の文にはバグ(まちがい)がある。まちがっているところをタップして直そう。",
+  bugs:[{bad:["She","doesn't","likes","her uniform."],i:[2],fix:["like"],why:"★(三単現)は doesn't が持っている。動詞は原形 like。"},
+        {bad:["Do","he","work","in pajamas?"],i:[0],fix:["Does"],why:"主語 he は I・you 以外の1人。Do ではなく Does。"},
+        {bad:["She","don't","like","her uniform."],i:[1],fix:["doesn't"],why:"主語 She は I・you 以外の1人。don't ではなく doesn't。"},
+        {bad:["Yes,","he","is."],i:[2],fix:["does."],why:"Does 〜? には does で答える。Yes, he does."}]}];
+LESSONS[5][1].pat={
+  rows:[["主語が I・you・複数","do を使う"],["三単現 ★","主語が I・you 以外の1人。does を使う"]],cols:[["肯定文","ふつうの文"],["否定文","〜しない"],["疑問文","たずねる文"]],
+  cells:[[["主語 動詞 〜.","I like it."],["主語 don't 動詞 〜.","I don't like it."],["Do 主語 動詞 〜?","Do you like it?"]],
+         [["主語 動詞★ 〜.","She likes it."],["主語 doesn't★ 原形 〜.","She doesn't like it."],["Does★ 主語 原形 〜?","Does she like it?"]]],
+  ans:["答え：Yes, he does. / No, she doesn't.",""],
+  terms:["一般動詞","三単現","原形","肯定文","否定文","疑問文"],
+  rule:c=>/^Does\b/.test(c)?[1,2]:/(does|doesn't)\W*$/.test(c)?"ans":/doesn't/.test(c)?[1,1]:/^Do\b/.test(c)?[0,2]:/don't/.test(c)?[0,1]:/^(She|He|It|Ken|Jenny|My uncle)\b/.test(c)?[1,0]:[0,0]};
+/* ---- ボタンをえらぶと文が切りかわる図(be動詞・一般動詞・can)。全部の文を読むと進める ---- */
+function vizPick(host,sc,cap,unlock,need){
+  const done=sc.opts.map(()=>false);let cur=-1;
+  const draw=()=>{
+    host.innerHTML=`<div class="chipsel" style="justify-content:center">${sc.opts.map((o,i)=>`<button data-o="${i}" class="${i===cur?"on":""}">${esc(o.label)}${done[i]?" ✓":""}</button>`).join("")}</div>
+     <div class="bstage" style="perspective:400px">${cur<0?'<span class="sub">上のボタンをタップ</span>':sc.opts[cur].t.map(([t,f])=>`<span class="tile ${f||""} ${f==="gold"?"flipin":""}">${esc(t)}</span>`).join("")}</div>`;
+    host.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{cur=+b.dataset.o;const o=sc.opts[cur];beep("tap");draw();cap(o.c);speak(o.say);
+      if(done[cur]){need("");return;}
+      const k=cur;need(o.say,()=>{done[k]=true;beep("ok");draw();
+        if(done.every(Boolean)){cap("全部読めた! ちがいがわかったかな。");unlock();}else cap("OK! ほかのボタンもタップしよう。");});});
+  };
+  draw();
+}
+/* ---- 複数形：数を変えると名詞の形が変わる ---- */
+function vizPlural(host,sc,cap,unlock,need){
+  const TH=[["🐸","frog","frog","s","ふつうは s をつける。"],["✏️","pencil","pencil","s","ふつうは s をつける。"],["📦","box","box","es","x で終わる語は es をつける。"],
+            ["⌚","watch","watch","es","ch で終わる語は es をつける。"],["🏙️","city","cit","ies","city は y を i に変えて es をつける。"]],NUM=["","a","two","three","four","five"];
+  let n=1,t=0,seen=new Set();
+  const sent=()=>`I have ${NUM[n]} ${n===1?TH[t][1]:TH[t][2]+TH[t][3]}.`;
+  const draw=()=>{
+    host.innerHTML=`<div class="chipsel" style="justify-content:center">${TH.map((x,i)=>`<button data-t="${i}" class="${i===t?"on":""}">${x[0]} ${x[1]}</button>`).join("")}</div>
+     <div class="bigemoji">${TH[t][0].repeat(n)}</div>
+     <div class="row" style="justify-content:center"><button class="btn" id="minus" ${n<=1?"disabled":""}>−</button><b style="font-size:26px;min-width:1.5em;text-align:center">${n}</b><button class="btn" id="plus" ${n>=5?"disabled":""}>＋</button></div>
+     <div class="bstage" style="perspective:400px"><span class="tile">I</span><span class="tile">have</span><span class="tile ${n===1?"gold":""}">${NUM[n]}</span>${n===1?`<span class="tile">${TH[t][1]}.</span>`:`<span class="tile pulse">${TH[t][2]}<span style="background:var(--gold);border-radius:6px;padding:0 3px;margin-left:1px">${TH[t][3]}</span>.</span>`}</div>`;
+    need(sent(),()=>{if(n>1)seen.add(t);if(seen.size>=2)unlock();else cap(n>1?"いいね! 上のボタンでほかのものにも変えて、2つ以上にしてみよう。":"＋ をおして、2つ以上にしてみよう。");});
+    const go=()=>{draw();speak(sent());cap(n===1?"1つ(単数)のときは a + 名詞。s はつかない。":"2つ以上(複数)になった。"+TH[t][4]);};
+    host.querySelector("#minus").onclick=()=>{n--;beep("tap");go();};
+    host.querySelector("#plus").onclick=()=>{n++;beep("tap");go();};
+    host.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{t=+b.dataset.t;beep("tap");go();});
+  };
+  draw();
+}
 /* 文法用語のやさしい説明(タップで出す) */
 const TERMS={
  "人称代名詞":"I, you, he など、人や物の名前のかわりに使うことば。",
@@ -1000,11 +1915,17 @@ const TERMS={
  "一般動詞":"be動詞以外の動詞。go, like, have など、動きや気持ちを表す。",
  "三単現":"「三人称・単数・現在」をちぢめた言い方。主語が I・you 以外の1人(1つ)で、今のことを言うとき、動詞に s や es がつく。例：He goes. このアプリでは ★ で表す。",
  "原形":"動詞のもとの形。s や es がつく前の形のこと。goes の原形は go、has の原形は have。",
- "疑問詞":"Why(なぜ)、How(どうやって)、What(何)など、文の先頭に置いてたずねることば。",
+ "疑問詞":"Where(どこ)、When(いつ)、What(何)、Why(なぜ)、How(どうやって)など、文の先頭に置いてたずねることば。",
  "肯定文":"「〜です」「〜します」と言う、ふつうの文。",
  "疑問文":"「〜ですか」「〜しますか」とたずねる文。最後に ? がつく。",
  "単数":"1つ、1人のこと。",
  "複数":"2つ以上、2人以上のこと。名詞に s がつく(複数形)。例：koalas",
+ "主語":"文の中の「〜は」「〜が」にあたることば。文の最初に置く。例：I am Mao. の I",
+ "否定文":"「〜ではありません」「〜しません」「〜できません」と打ち消す文。not, don't, can't を使う。",
+ "短縮形":"2語をくっつけて短くした形。消した文字のところに ' を書く。例：I am → I'm、do not → don't",
+ "名詞":"ものや人の名前を表すことば。例：dog, book, city",
+ "複数形":"2つ以上のときの名詞の形。ふつうは s をつける。例：frog → frogs",
+ "子音字":"a, i, u, e, o 以外の文字のこと。例：city の t",
  "助動詞":"can(〜できる)のように、動詞の前に置いて意味を足すことば。あとの動詞は原形になる。"};
 function termBar(L){
   const ts=L.terms||(L.pat&&L.pat.terms)||[];if(!ts.length)return "";
@@ -1045,8 +1966,8 @@ function patColor(sentence){
   return sentence.split(/(\s+)/).map(tok=>{
     if(!tok.trim())return tok;
     const w=tok.replace(/[^A-Za-z]/g,""),lw=w.toLowerCase();let col="";
-    if(start&&/^(why|how|because|by)$/.test(lw))col="#BFEBCB";
-    else if(/^(is|are|do|does|can)$/.test(lw)&&(start||/^(why|how|there)$/.test(prev)))col="#FFC83D";
+    if(start&&/^(why|how|because|by|where|when|what)$/.test(lw))col="#BFEBCB";
+    else if(/^(is|are|do|does|can)$/.test(lw)&&(start||/^(why|how|there|where|when|what)$/.test(prev)))col="#FFC83D";
     else if(/^(is|are)\W*$/i.test(tok)&&prev==="there")col="#FFC83D";
     const out=col&&w?esc(tok).replace(esc(w),`<span style="background:${col};border-radius:6px;padding:0 4px">${esc(w)}</span>`):esc(tok);
     start=/[.?!—]$/.test(tok)||tok==="—"||(start&&/^(yes|no),?$/i.test(tok));prev=lw;
@@ -1400,7 +2321,9 @@ function maskParts(w){ /* [{c,hide}] */
 }
 function wordExample(part,w){
   const tries=[w.en,w.en.replace(/^be /,""),w.en.replace(/[!?.]/g,"")];
-  for(const t of tries){const k=t.toLowerCase();const it=part.items.find(x=>x.en.toLowerCase().includes(k));if(it)return it;}
+  if(w.ex)return {en:w.ex[0],ja:w.ex[1],made:true};
+  const hit=(en,k)=>new RegExp("(^|[^a-z'])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(s|es)?([^a-z']|$)","i").test(en);
+  for(const t of tries){const k=t.toLowerCase();const it=part.items.find(x=>hit(x.en,k))||(w.k?null:part.items.find(x=>x.en.toLowerCase().includes(k)));if(it)return it;}
   return null;
 }
 function wordScreen(part){
@@ -1412,7 +2335,8 @@ function wordScreen(part){
   const weak=wl.map((_,i)=>i).filter(i=>save.log.some(l=>(l.kind==="wprint"||l.kind==="word")&&l.id===wid(part,i)&&l.ok===false));
   app.innerHTML=`
   <div class="top"><button class="btn plain small" id="back">← もどる</button>
-   <h1 class="grow">単語 <span class="sub">Program ${progOf(part).id} ${part.name}・${n}語</span></h1></div>
+   <h1 class="grow">単語 <span class="sub">${progName(progOf(part))} ${part.name}・${n}語</span></h1></div>
+  ${wl.some(w=>w.k)?`<p class="sub" style="margin:4px 0"><span class="wkind n">New Words</span> ${wl.filter(w=>w.k==="n").length}語　<span class="wkind e">小学校で学んだ単語</span> ${wl.filter(w=>w.k==="e").length}語</p>`:""}
   <h2 class="sec">声で覚える</h2>
   <p class="sub">「言えなかった」単語は 1つ前の段階にもどるだけ。</p>
   ${[1,2,3,4].map(s=>{const c=cnt(wvOf,s),done=past(wvOf,s)===n;return `<div class="stage ${s===nowV?"now":""} ${done?"done":""}">
@@ -1437,7 +2361,7 @@ function wordScreen(part){
    <div class="row" style="margin-top:8px"><button class="btn small" id="rvgrade" ${save.sheets[part.id+":wR"]?"":"disabled"}>${aiReady()?"📷 復習プリントを撮って採点":"復習プリントの答え合わせ"}</button>
     <button class="btn small plain" id="rvvoice">🎤 声でもう一度(ノーヒント)</button></div>
   </div>`;
-  $("#back").onclick=()=>partScreen(part);
+  $("#back").onclick=()=>part.items.length?partScreen(part):home();
   app.querySelectorAll("[data-wv]").forEach(b=>b.onclick=()=>{const st=+b.dataset.wv;beep("tap");
     wordVoice(part,st,wl.map((_,i)=>i).filter(i=>preview||wvOf(wid(part,i))===st),0,{ok:0,ng:0});});
   app.querySelectorAll("[data-wprint]").forEach(b=>b.onclick=()=>{const st=+b.dataset.wprint,q=wl.map((_,i)=>i).filter(i=>preview||wpOf(wid(part,i))===st);
@@ -1470,9 +2394,10 @@ function wordVoice(part,stage,queue,pos,tally){
     <div class="bar"><i style="width:${pos/queue.length*100}%"></i></div></div></div>
   <div class="panel" style="margin-bottom:8px">
    ${w.em?`<div class="wemoji">${w.em}</div>`:""}
+   ${w.k?`<div style="text-align:center;margin:2px 0"><span class="wkind ${w.k}">${w.k==="n"?"New Words":"小学校で学んだ単語"}</span></div>`:""}
    <div class="wja">${esc(w.ja)}</div>
    <div id="spell">${stage===1?`<div class="wword">${chunkHTML(w)}</div>`:stage===3?`<div class="wword" style="color:var(--blue)">${esc(initials)}</div>`:""}</div>
-   ${stage===1&&ex?`<div class="wex">教科書の文：<div class="en">${esc(ex.en)}</div>${esc(ex.ja)}</div>`:""}
+   ${stage===1&&ex?`<div class="wex">${ex.made?"例文":"教科書の文"}：<div class="en">${esc(ex.en)}</div>${esc(ex.ja)}</div>`:""}
   </div>
   <div class="buddyrow">${buddy("pb")}<p class="fb bubble" id="fb">${stage<=2?"まず 🔊 をおして、音を聞いてね":stage===3?"頭文字をヒントに、英語で言ってみよう":"英語で言ってみよう"}</p></div>
   ${stage<=2?'<div class="row" style="margin:8px 0"><button class="btn" id="model">🔊 音を聞く</button></div>':""}
@@ -1538,7 +2463,7 @@ function wordSheetHTML(part,stage,sh){
     return `<span class="sl" style="width:${Math.max(26,w.en.length*4.8+10)}mm"></span>`;
   };
   const items=sh.idxs.map((ix,n)=>`<div class="sh-item wd"><div class="sh-q"><span class="sh-no">${n+1}</span>${esc(wl[ix].ja)}</div><div class="sh-line">${line(wl[ix])}</div></div>`);
-  const head=(k,n)=>`<div class="sh-head"><div><b>本文 手書き</b>　Program ${progOf(part).id} ${part.name}　単語 ${sh.rev?"復習(日本語→英語)":stage+". "+WP[stage].name}</div><div class="sh-code">CODE ${sh.code}　${k}/${n}</div></div>
+  const head=(k,n)=>`<div class="sh-head"><div><b>本文 手書き</b>　${progName(progOf(part))} ${part.name}　単語 ${sh.rev?"復習(日本語→英語)":stage+". "+WP[stage].name}</div><div class="sh-code">CODE ${sh.code}　${k}/${n}</div></div>
    <div class="sh-sub">${stage===1?"うすい字を、ていねいになぞる。声に出しながら。":stage===2?"ぬけている文字を、線の上に1文字ずつ書く。":stage===3?"頭文字のつづきを書いて、単語を完成させる。":"日本語を見て、英語を書く。"}こい鉛筆で、はっきりと。</div>`;
   return paginate(items,head);
 }
@@ -2170,7 +3095,7 @@ function sheetHTML(part,stage,sh){
       bank=`<div class="sh-bank"><b>語群</b>${shuffle(ws).map(esc).join(" ／ ")}</div>`;
       h+=(ws.join("").length*2.3+ws.length*6>150?2:1)*7.5;}
     return {h,html:`<div class="sh-item"><div class="sh-q"><span class="sh-no">${n+1}</span>${esc(it.ja)}</div>${bank}${body}</div>`};});
-  const head=(k,n)=>`<div class="sh-head"><div><b>本文 手書き</b>　Program ${progOf(part).id} ${part.name}　${stage}. ${STAGES[stage].name}</div><div class="sh-code">CODE ${sh.code}　${k}/${n}</div></div>
+  const head=(k,n)=>`<div class="sh-head"><div><b>本文 手書き</b>　${progName(progOf(part))} ${part.name}　${stage}. ${STAGES[stage].name}</div><div class="sh-code">CODE ${sh.code}　${k}/${n}</div></div>
    <div class="sh-sub">${stage===5?"日本語を見て、線の上に英文を書く。":"1本の線に単語を1つずつ書く。"}大文字・ピリオドや ? もわすれずに。こい鉛筆で、はっきりと。</div>`;
   /* 実際の高さを測ってページに分ける(A4の内側 275mm) */
   try{
@@ -2319,9 +3244,9 @@ function syncPart(pid){let r=null;PROGRAMS.forEach(p=>p.parts.forEach(q=>{if(q.i
 function syncRec(l){
   try{
     const id=String(l.id||""),pid=id.split(":")[0],tail=id.indexOf(":")>=0?id.slice(id.indexOf(":")+1):"";
-    const pq=syncPart(pid),prog="P"+(parseInt(id,10)||"");
+    const pq=syncPart(pid),prog=pq?(typeof pq.p.id==="number"?"P"+pq.p.id:String(pq.p.id)):"P"+(parseInt(id,10)||"");
     const base={time:new Date(l.t).toISOString(),app:SYNC.app,result:l.ok===false?"×":"○",program:prog};
-    const partName=pq?("Program "+pq.p.id+" "+pq.q.name):id;
+    const partName=pq?(progName(pq.p)+" "+pq.q.name):id;
     if(l.kind==="lesson"){
       let L=null;Object.keys(LESSONS).forEach(k=>LESSONS[k].forEach(x=>{if(x.id===l.id)L=x;}));
       return Object.assign(base,{kind:"しくみ",item:L?L.name:id});
@@ -2415,7 +3340,7 @@ function parent(){
     ${save.shots.slice().reverse().map(x=>`<div><img class="thumb" style="width:150px" src="${x.thumb}" alt=""><div class="sub">${esc(x.code)}・${new Date(x.t).toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}</div></div>`).join("")}</div></div>`:""}
   <div class="panel"><h2>単語</h2>
    <p class="sub">声：●が4つで、ノーヒントで言えた(自己申告)。書く：●が4つで、日本語から書けた。</p>
-   ${allParts().filter(p=>WORDS[p.id]).map(p=>`<h3 style="margin:10px 0 2px;font-size:16px">Program ${progOf(p).id} ${p.name}</h3><table>
+   ${allParts().filter(p=>WORDS[p.id]).map(p=>`<h3 style="margin:10px 0 2px;font-size:16px">${progName(progOf(p))} ${p.name}</h3><table>
     <tr><th>単語</th><th>声</th><th>書く</th></tr>
     ${WORDS[p.id].map((w,i)=>{const id=wid(p,i),a=Math.min(wvOf(id)-1,4),b=Math.min(wpOf(id)-1,4);
       const last=save.log.filter(l=>l.kind==="wprint"&&l.id===id&&l.ok===false&&l.wrote).slice(-1)[0];
@@ -2424,7 +3349,7 @@ function parent(){
   </div>
   <p class="sub">下は文ごとの記録。●の数が今こえた段階(5つで、何も見ないで書けた)。右は最後に書いた字とお手本。
    自己採点があまいと感じたら「−」で段階を1つもどせます。</p>
-  ${allParts().map(p=>`<div class="panel"><h2>Program ${progOf(p).id} ${p.name}　<span class="sub">英→日 ${save.ej[p.id]?"済":"まだ"}</span></h2><table>
+  ${allParts().filter(p=>p.items.length).map(p=>`<div class="panel"><h2>${progName(progOf(p))} ${p.name}　<span class="sub">英→日 ${save.ej[p.id]?"済":"まだ"}</span></h2><table>
    ${p.items.map((it,i)=>{const id=sid(p,i),l=lvOf(id),m=save.miss[id]||{};
      const ms=Object.keys(m).map(k=>`${esc(k)}×${m[k]}`).join("、");
      return `<tr><td><div class="en">${esc(it.en)}</div><div class="sub">${esc(it.ja)}</div>
