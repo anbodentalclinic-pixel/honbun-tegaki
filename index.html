@@ -1132,9 +1132,21 @@ let setupMsg="";
   }catch(e){}
 })();
 const sid=(part,i)=>part.id+":"+i;
-const lvOf=id=>save.lv[id]||1;
+/* ===== 復習の短い進め方（Program 1〜5・Power-Up 1・2 は、いつもこの進め方。Program 6・7 は全部の段階） =====
+   本文：書く3（虫食いたくさん）→ 書く5（何も見ないで）。単語：声は 頭文字・ノーヒント、プリントは 頭文字だけ・日本語→英語。
+   まちがえたら、短い進め方の中で1つ前の段階にもどる。 */
+const SHORT_PROGS=[1,2,3,4,5,"PU1","PU2"],SH_S=[3,5],SH_W=[3,4];
+let P2PROG=null;const progOfId=id=>{if(!P2PROG){P2PROG={};PROGRAMS.forEach(p=>p.parts.forEach(q=>P2PROG[q.id]=p.id));}return P2PROG[String(id).split(":")[0]];};
+const isShort=id=>SHORT_PROGS.includes(progOfId(id));
+const shUp=(L,max,l)=>{if(l>max)return l;const a=L.find(x=>x>=l);return a==null?max+1:a;};
+const shNext=(L,max,st)=>{const a=L.find(x=>x>st);return a==null?max+1:a;};
+const shPrev=(L,st)=>{const b=L.filter(x=>x<st);return b.length?b[b.length-1]:L[0];};
+const lvOf=id=>{const l=save.lv[id]||1;return isShort(id)?shUp(SH_S,MAXST,l):l;};
+const lvUp=(id,st)=>isShort(id)?shNext(SH_S,MAXST,st):st+1, lvDown=(id,st)=>isShort(id)?shPrev(SH_S,st):Math.max(1,st-1);
 const wid=(part,i)=>part.id+":w"+i;
-const wvOf=id=>save.wv[id]||1, wpOf=id=>save.wp[id]||1;
+const wvOf=id=>{const l=save.wv[id]||1;return isShort(id)?shUp(SH_W,4,l):l;}, wpOf=id=>{const l=save.wp[id]||1;return isShort(id)?shUp(SH_W,4,l):l;};
+const wUp=(id,st)=>isShort(id)?shNext(SH_W,4,st):st+1, wDown=(id,st)=>isShort(id)?shPrev(SH_W,st):Math.max(1,st-1);
+const skipS=(part,s)=>isShort(part.id+":0")&&!SH_S.includes(s), skipW=(part,s)=>isShort(part.id+":w0")&&!SH_W.includes(s);
 
 /* ================= 小道具 ================= */
 const $=s=>document.querySelector(s);
@@ -1446,7 +1458,7 @@ function partScreen(part){
   ${wl.length?`<div class="stage ${now===-3?"now":""} ${wvLeft||wpLeft?"":"done"}">
     <div class="num">${wvLeft||wpLeft?"語":"✓"}</div>
     <div class="grow"><div class="name">単語${now===-3?'<span class="tag">つぎはここ</span>':""}</div>
-     <div class="sub">声で覚える 4段階 → プリントで書く 4段階</div>
+     <div class="sub">${isShort(part.id+":w0")?"声：頭文字・ノーヒント → プリント：頭文字だけ・日本語→英語":"声で覚える 4段階 → プリントで書く 4段階"}</div>
      <div class="sub">声 ${wl.length-wvLeft} / ${wl.length}　書く ${wl.length-wpLeft} / ${wl.length}</div></div>
     <button class="btn ${wvLeft||wpLeft?"":"plain"}" id="wordgo">ひらく</button>
   </div>`:""}
@@ -1469,7 +1481,7 @@ function partScreen(part){
     const done=passed===n;
     return `<div class="stage ${s===now?"now":""} ${done?"done":""}">
       <div class="num">${done?"✓":s}</div>
-      <div class="grow"><div class="name">${STAGES[s].name}${s===now?'<span class="tag">つぎはここ</span>':""}</div>
+      <div class="grow"><div class="name">${STAGES[s].name}${s===now?'<span class="tag">つぎはここ</span>':""}${skipS(part,s)?'<span class="sub">（短い進め方では飛ばす）</span>':""}</div>
        <div class="sub">${save.mode==="paper"&&(s===2||s===3)?(s===2?"空らんをうめながら、文を全部書く":"空らんがふえる。文を全部書く"):STAGES[s].sub}</div>
        <div class="sub">この段階をこえた文 ${passed} / ${n}${c?`　<b>あと ${c} 文</b>`:""}</div>
        ${c?(()=>{const q=part.items.map((_,i)=>i).filter(i=>preview||lvOf(sid(part,i))===s),ad=q.filter(i=>(save.app[sid(part,i)]||0)>=s).length;
@@ -2370,14 +2382,14 @@ function wordScreen(part){
   <p class="sub">「言えなかった」単語は 1つ前の段階にもどるだけ。</p>
   ${[1,2,3,4].map(s=>{const c=cnt(wvOf,s),done=past(wvOf,s)===n;return `<div class="stage ${s===nowV?"now":""} ${done?"done":""}">
     <div class="num">${done?"✓":s}</div>
-    <div class="grow"><div class="name">${WV[s].name}${s===nowV?'<span class="tag">つぎはここ</span>':""}</div>
+    <div class="grow"><div class="name">${WV[s].name}${s===nowV?'<span class="tag">つぎはここ</span>':""}${skipW(part,s)?'<span class="sub">（短い進め方では飛ばす）</span>':""}</div>
      <div class="sub">${WV[s].sub}</div><div class="sub">この段階をこえた単語 ${past(wvOf,s)} / ${n}</div></div>
     ${c?`<button class="btn" data-wv="${s}">あと ${c} 語</button>`:""}</div>`;}).join("")}
   <h2 class="sec">プリントで書く</h2>
   <p class="sub">1日に1段階が目安。まちがえた単語は 1つ前の段階にもどる。</p>
   ${[1,2,3,4].map(s=>{const c=cnt(wpOf,s),done=past(wpOf,s)===n,has=!!save.sheets[part.id+":w"+s];return `<div class="stage ${s===nowP?"now":""} ${done?"done":""}">
     <div class="num">${done?"✓":s}</div>
-    <div class="grow"><div class="name">${WP[s].name}${s===nowP?'<span class="tag">つぎはここ</span>':""}</div>
+    <div class="grow"><div class="name">${WP[s].name}${s===nowP?'<span class="tag">つぎはここ</span>':""}${skipW(part,s)?'<span class="sub">（短い進め方では飛ばす）</span>':""}</div>
      <div class="sub">${WP[s].sub}</div><div class="sub">この段階をこえた単語 ${past(wpOf,s)} / ${n}${c?`　<b>あと ${c} 語</b>`:""}</div>
      ${c||has?`<div class="row" style="margin-top:6px"><button class="btn small plain" data-wprint="${s}">🖨 プリントを作る</button>
        ${s===1?`<button class="btn small" data-traced="1" ${c?"":"disabled"}>なぞった</button>`
@@ -2434,7 +2446,7 @@ function wordVoice(part,stage,queue,pos,tally){
   <div class="row" id="acts"></div>`;
   $("#quit").onclick=()=>{try{speechSynthesis.cancel();}catch(e){}wordScreen(part);};
   const finish=ok=>{
-    save.wv[id]=ok?Math.max(wvOf(id),stage+1):Math.max(1,stage-1);
+    save.wv[id]=ok?Math.max(wvOf(id),wUp(id,stage)):wDown(id,stage);
     save.log.push({t:Date.now(),kind:"word",id,stage,ok});persist();
     ok?tally.ok++:tally.ng++;beep(ok?"tap":"ng");wordVoice(part,stage,queue,pos+1,tally);
   };
@@ -2628,7 +2640,7 @@ function gradeWordSheet(part,stage,tag){
     const bads=[];
     st.forEach(x=>{const id=wid(part,x.ix);
       if(x.bad){bads.push(x);x.w.en.split(" ").forEach(t=>{const k=wkey(t);if(k)save.wbad[k]=(save.wbad[k]||0)+1;});}
-      save.wp[id]=x.bad?Math.max(1,stage-1):Math.max(wpOf(id),stage+1);
+      save.wp[id]=x.bad?wDown(id,stage):Math.max(wpOf(id),wUp(id,stage));
       save.log.push({t:Date.now(),kind:"wprint",id,stage,ok:!x.bad,ai:x.aiText!==null,override:x.override,wrote:x.aiText});});
     if(save.log.length>600)save.log.splice(0,save.log.length-600);
     delete save.sheets[key];persist();beep(bads.length?"ng":"ok");
@@ -2914,7 +2926,7 @@ function question(){
     const ok=wrong.size===0;
     const words=[...wrong].map(i=>lay.slots[i].t);
     if(!ok){const m=save.miss[id]=save.miss[id]||{};words.forEach(t=>{const k=wkey(t);m[k]=(m[k]||0)+1;});}
-    save.lv[id]=ok?Math.max(lvOf(id),stage+1):Math.max(1,stage-1);
+    save.lv[id]=ok?Math.max(lvOf(id),lvUp(id,stage)):lvDown(id,stage);
     save.ink[id]={stage,strokes,blanks:[...blanks],wrong:[...wrong],t:Date.now()};
     save.log.push({t:Date.now(),id,stage,ok,words});if(save.log.length>600)save.log.splice(0,save.log.length-600);
     persist();
@@ -3088,7 +3100,7 @@ function paperQuestion(){
     try{speechSynthesis.cancel();}catch(e){}
     const ok=bad()===0,words=[...wrong].map(i=>tk[i]);
     if(!ok){const m=save.miss[id]=save.miss[id]||{};words.forEach(t=>{const k=wkey(t);m[k]=(m[k]||0)+1;});}
-    save.lv[id]=ok?Math.max(lvOf(id),stage+1):Math.max(1,stage-1);
+    save.lv[id]=ok?Math.max(lvOf(id),lvUp(id,stage)):lvDown(id,stage);
     save.ink[id]={stage,paper:true,photo,aiText,override,wrong:[...wrong],t:Date.now()};
     save.log.push({t:Date.now(),id,stage,ok,words,ai:aiText!==null,override});if(save.log.length>600)save.log.splice(0,save.log.length-600);
     persist();
@@ -3230,7 +3242,7 @@ function gradeSheet(part,stage){
     st.forEach(x=>{
       const id=sid(part,x.ix),ok=x.wrong.size+x.extraOn.size===0,words=[...x.wrong].map(i=>x.tk[i]);
       if(!ok){bads.push(x.ix);const m=save.miss[id]=save.miss[id]||{};words.forEach(t=>{const k=wkey(t);m[k]=(m[k]||0)+1;});}
-      save.lv[id]=ok?Math.max(lvOf(id),stage+1):Math.max(1,stage-1);
+      save.lv[id]=ok?Math.max(lvOf(id),lvUp(id,stage)):lvDown(id,stage);
       save.ink[id]={stage,paper:true,sheet:sh.code,photo:null,aiText:x.aiText,override:x.override,wrong:[...x.wrong],t:Date.now()};
       save.log.push({t:Date.now(),id,stage,ok,words,ai:x.aiText!==null,override:x.override});
     });
