@@ -271,6 +271,9 @@ img.thumb{height:auto}
 #pvbar button{background:var(--gold);border:2px solid #fff;border-radius:10px;font:inherit;font-weight:800;padding:4px 10px;white-space:nowrap}
 @media print{#pvbar{display:none!important}}
 .pm button{width:34px;height:34px;border-radius:9px;border:2px solid var(--edge);background:#fff;font-weight:800;font-size:18px;line-height:1}
+.scbg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px}
+.scbox{background:#fff;color:#222;border-radius:18px;max-width:460px;width:100%;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:16px;line-height:1.6}
+.scbox .sct{font-size:19px;display:block;margin-bottom:6px}.scbox .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.scbox .scl{margin:4px 0 8px;padding-left:18px}.scbox .scl li{font-weight:700;padding:2px 0}.scok{color:#1a8a3a}.scng{color:#d8452a}
 </style>
 </head>
 <body>
@@ -1356,7 +1359,7 @@ function partStat(part){
   part.items.forEach((_,i)=>{const l=lvOf(sid(part,i));if(l>MAXST)clear++;steps+=l-1;});
   return {n,clear,pct:Math.round(steps/(n*MAXST)*100)};
 }
-function home(){
+function home(){PV=null;
   app.innerHTML=`
   ${setupMsg?`<div class="check" style="border:2px solid var(--ok)"><b style="color:var(--ok)">${setupMsg}</b></div>`:""}
   <div class="logorow"><h1>本文 手書き</h1>${buddy("mapb")}</div>
@@ -1399,8 +1402,34 @@ function home(){
 }
 
 /* ================= 画面:Part(5つの段階) ================= */
+let PV=null;   /* この Part に入ってからの記録の数（何かやったかを見る） */
+function partLeft(part){const L=[],n=part.items.length,wl=WORDS[part.id]||[];
+  const wv=wl.filter((_,i)=>wvOf(wid(part,i))<5).length,wp=wl.filter((_,i)=>wpOf(wid(part,i))<5).length;
+  if(wv||wp)L.push(`単語（声 のこり ${wv} 語・書く のこり ${wp} 語）`);
+  const un=part.items.filter((_,i)=>!save.read[sid(part,i)]).length;if(un)L.push(`本文音読（あと ${un} 文）`);
+  if(!save.ej[part.id])L.push('英→日');
+  const top=part.items.filter((_,i)=>lvOf(sid(part,i))>MAXST).length;if(n&&top<n)L.push(`書く（何も見ないで書けた文 ${top} / ${n}）`);
+  return L;}
+function leavePart(part){const len=(save.log||[]).length;if(preview||!PV||PV.id!==part.id||len<=PV.len){PV=null;home();return}
+  const m=document.createElement('div');m.className='scbg';m.innerHTML=`<div class="scbox"><b class="sct">ちょっと待って。この Part、終わった？</b>
+   <p>この画面の ✓ を、<b>自分の目で</b>上から順に見てから答えよう。</p>
+   <div class="row"><button class="btn plain" data-sclook>画面を見に行く</button></div>
+   <div class="row"><button class="btn" data-sca="all">全部 ✓ になっている</button><button class="btn" data-sca="left">まだ ✓ じゃないものがある</button></div><div class="scres"></div></div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click',ev=>{const t=ev.target;
+    if(t.dataset.sclook!=null){m.remove();window.scrollTo({top:0,behavior:'smooth'});return}
+    if(t.dataset.sca){const L=partLeft(part),done=!L.length,said=t.dataset.sca,ok=(said==='all')===done;
+      m.querySelectorAll('[data-sca],[data-sclook]').forEach(b=>b.disabled=true);
+      save.log.push({t:Date.now(),kind:"check",id:part.id,ok,said,left:L.length});persist();PV={id:part.id,len:save.log.length};
+      const r=m.querySelector('.scres');beep(ok?"ok":"ng");
+      if(done)r.innerHTML=`<p><b class="${ok?'scok':''}">${ok?'○ そのとおり。ちゃんと確かめられた！':'じつは全部 ✓ だった。'}</b></p><div class="row"><button class="btn" data-scgo>ホームへ</button></div>`;
+      else r.innerHTML=`<p><b class="${ok?'scok':'scng'}">${ok?'○ そのとおり。よく確かめた。':'× まだ のこっている。'}</b> ✓ じゃないのは：</p><ul class="scl">${L.map(x=>'<li>'+x+'</li>').join('')}</ul><p class="sub">今日やると決めた分が終わっていれば、のこりは明日でいい。</p><div class="row"><button class="btn" data-scdo>のこりをやる</button><button class="btn plain" data-scgo>今日はここまで</button></div>`;
+      return}
+    if(t.dataset.scgo!=null){m.remove();PV=null;home();return}
+    if(t.dataset.scdo!=null){m.remove();window.scrollTo({top:0,behavior:'smooth'});return}});}
 function partScreen(part){
   if(!part.items.length){wordScreen(part);return;}   /* 単語だけの Part */
+  if(!PV||PV.id!==part.id)PV={id:part.id,len:(save.log||[]).length};
   const counts={};for(let s=1;s<=MAXST;s++)counts[s]=0;
   let clear=0;
   part.items.forEach((_,i)=>{const l=lvOf(sid(part,i));if(l>MAXST)clear++;else counts[l]++;});
@@ -1453,7 +1482,7 @@ function partScreen(part){
   ${clear===n?`<div class="panel"><h2>ぜんぶ書けた!</h2>
     <p>${part.name} の ${n} 文を、何も見ないで書けた。</p>
     <button class="btn" id="review">全文をもう一度(何も見ないで)</button></div>`:""}`;
-  $("#back").onclick=home;
+  $("#back").onclick=()=>leavePart(part);
   if($("#wordgo"))$("#wordgo").onclick=()=>wordScreen(part);
   $("#ejgo").onclick=()=>startEJ(part);
   $("#readgo").onclick=()=>startRead(part,unread.length?unread:part.items.map((_,i)=>i));
@@ -3252,6 +3281,7 @@ function syncRec(l){
       return Object.assign(base,{kind:"しくみ",item:L?L.name:id});
     }
     if(l.kind==="ej")return Object.assign(base,{kind:"英→日",item:partName});
+    if(l.kind==="check")return Object.assign(base,{kind:"自分で確かめ",item:partName,correct:l.left?"のこり "+l.left+" こ":"全部 ✓",input:l.said==="all"?"「全部 ✓」と答えた":"「まだある」と答えた"});
     if(l.kind==="word"||l.kind==="wprint"){
       const voice=l.kind==="word",kind=voice?"単語（声）":"単語（プリント）",names=voice?SYNC_WV:SYNC_WP;
       const st="段階"+l.stage+"（"+(names[l.stage]||"")+"）";
